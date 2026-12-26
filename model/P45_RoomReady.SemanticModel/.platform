@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "P45_RoomReady"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "780b6f55-6d98-5da0-a7c2-0f27ef36ab5b"
+  }
+}

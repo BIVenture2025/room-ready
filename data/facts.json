@@ -1,0 +1,846 @@
+{
+ "about": "Facts, recounted from data/out by facts_build.py. Synthetic data. answer_check.py compares the model with them.",
+ "anchor": "2026-12-26",
+ "facts": [
+  {
+   "id": "rooms",
+   "dax": "[Rooms]",
+   "value": 640,
+   "tol": 0,
+   "source": "hotels.csv"
+  },
+  {
+   "id": "nights",
+   "dax": "COUNTROWS ( 'Room Night' )",
+   "value": 2896,
+   "tol": 0,
+   "source": "room_nights.csv rows"
+  },
+  {
+   "id": "lost",
+   "dax": "[Lost Sales]",
+   "value": 51850.87040753967,
+   "tol": 0.5,
+   "source": "min(out of order, turned away) x that night's average rate, all nights"
+  },
+  {
+   "id": "lost_nights",
+   "dax": "[Nights With Lost Sales]",
+   "value": 47,
+   "tol": 0,
+   "source": "hotel nights where that is above 0"
+  },
+  {
+   "id": "expected",
+   "dax": "[Expected Loss]",
+   "value": 625555.4695702842,
+   "tol": 0.5,
+   "source": "out-of-order room nights x RevPAR, night by night"
+  },
+  {
+   "id": "most",
+   "dax": "[Highest Loss]",
+   "value": 1054042.243940113,
+   "tol": 0.5,
+   "source": "out-of-order room nights x average rate, night by night"
+  },
+  {
+   "id": "ooo_nights",
+   "dax": "[Out-of-order Nights]",
+   "value": 4639,
+   "tol": 0,
+   "source": "room_nights.csv"
+  },
+  {
+   "id": "ooo_share",
+   "dax": "[Out-of-order Share]",
+   "value": 0.010011654005524862,
+   "tol": 0.0001,
+   "source": "of rooms owned"
+  },
+  {
+   "id": "full_nights",
+   "dax": "[Full Nights]",
+   "value": 73,
+   "tol": 0,
+   "source": "hotel nights with guests turned away"
+  },
+  {
+   "id": "occ_2025",
+   "dax": "CALCULATE ( [Occupancy], 'Date'[Year] = 2025 )",
+   "value": 0.5594734589041096,
+   "tol": 0.0001,
+   "source": "sold / owned",
+   "filter": {
+    "Date[Year]": 2025
+   }
+  },
+  {
+   "id": "adr_2025",
+   "dax": "CALCULATE ( [Average Rate], 'Date'[Year] = 2025 )",
+   "value": 233.2381936293454,
+   "tol": 0.005,
+   "source": "revenue / sold",
+   "filter": {
+    "Date[Year]": 2025
+   }
+  },
+  {
+   "id": "revpar_2025",
+   "dax": "CALCULATE ( [RevPAR], 'Date'[Year] = 2025 )",
+   "value": 130.49057893835632,
+   "tol": 0.005,
+   "source": "revenue / owned",
+   "filter": {
+    "Date[Year]": 2025
+   }
+  },
+  {
+   "id": "lost_2025",
+   "dax": "CALCULATE ( [Lost Sales], 'Date'[Year] = 2025 )",
+   "value": 24370.964483075324,
+   "tol": 0.5,
+   "source": "as lost",
+   "filter": {
+    "Date[Year]": 2025
+   }
+  },
+  {
+   "id": "occ_2026",
+   "dax": "CALCULATE ( [Occupancy], 'Date'[Year] = 2026 )",
+   "value": 0.5792348537604457,
+   "tol": 0.0001,
+   "source": "sold / owned",
+   "filter": {
+    "Date[Year]": 2026
+   }
+  },
+  {
+   "id": "adr_2026",
+   "dax": "CALCULATE ( [Average Rate], 'Date'[Year] = 2026 )",
+   "value": 235.06335582522445,
+   "tol": 0.005,
+   "source": "revenue / sold",
+   "filter": {
+    "Date[Year]": 2026
+   }
+  },
+  {
+   "id": "revpar_2026",
+   "dax": "CALCULATE ( [RevPAR], 'Date'[Year] = 2026 )",
+   "value": 136.1568885358635,
+   "tol": 0.005,
+   "source": "revenue / owned",
+   "filter": {
+    "Date[Year]": 2026
+   }
+  },
+  {
+   "id": "lost_2026",
+   "dax": "CALCULATE ( [Lost Sales], 'Date'[Year] = 2026 )",
+   "value": 27479.90592446434,
+   "tol": 0.5,
+   "source": "as lost",
+   "filter": {
+    "Date[Year]": 2026
+   }
+  },
+  {
+   "id": "lost_2025_to_date",
+   "dax": "CALCULATE ( [Lost Sales], 'Date'[Date] >= DATE ( 2025, 1, 1 ) && 'Date'[Date] <= DATE ( 2025, 12, 25 ) )",
+   "value": 15758.020168662162,
+   "tol": 0.5,
+   "source": "as lost, 2025 to 25 December"
+  },
+  {
+   "id": "lost_KL",
+   "dax": "CALCULATE ( [Lost Sales], 'Hotel'[Hotel] = \"KL\" )",
+   "value": 27207.583947798106,
+   "tol": 0.5,
+   "source": "as lost",
+   "filter": {
+    "Hotel[Hotel]": "KL"
+   }
+  },
+  {
+   "id": "ooo_KL",
+   "dax": "CALCULATE ( [Out-of-order Nights], 'Hotel'[Hotel] = \"KL\" )",
+   "value": 1379,
+   "tol": 0,
+   "source": "as ooo_nights",
+   "filter": {
+    "Hotel[Hotel]": "KL"
+   }
+  },
+  {
+   "id": "lost_GT",
+   "dax": "CALCULATE ( [Lost Sales], 'Hotel'[Hotel] = \"GT\" )",
+   "value": 12771.568305913604,
+   "tol": 0.5,
+   "source": "as lost",
+   "filter": {
+    "Hotel[Hotel]": "GT"
+   }
+  },
+  {
+   "id": "ooo_GT",
+   "dax": "CALCULATE ( [Out-of-order Nights], 'Hotel'[Hotel] = \"GT\" )",
+   "value": 1242,
+   "tol": 0,
+   "source": "as ooo_nights",
+   "filter": {
+    "Hotel[Hotel]": "GT"
+   }
+  },
+  {
+   "id": "lost_LK",
+   "dax": "CALCULATE ( [Lost Sales], 'Hotel'[Hotel] = \"LK\" )",
+   "value": 9339.880506769128,
+   "tol": 0.5,
+   "source": "as lost",
+   "filter": {
+    "Hotel[Hotel]": "LK"
+   }
+  },
+  {
+   "id": "ooo_LK",
+   "dax": "CALCULATE ( [Out-of-order Nights], 'Hotel'[Hotel] = \"LK\" )",
+   "value": 1319,
+   "tol": 0,
+   "source": "as ooo_nights",
+   "filter": {
+    "Hotel[Hotel]": "LK"
+   }
+  },
+  {
+   "id": "lost_ML",
+   "dax": "CALCULATE ( [Lost Sales], 'Hotel'[Hotel] = \"ML\" )",
+   "value": 2531.8376470588237,
+   "tol": 0.5,
+   "source": "as lost",
+   "filter": {
+    "Hotel[Hotel]": "ML"
+   }
+  },
+  {
+   "id": "ooo_ML",
+   "dax": "CALCULATE ( [Out-of-order Nights], 'Hotel'[Hotel] = \"ML\" )",
+   "value": 699,
+   "tol": 0,
+   "source": "as ooo_nights",
+   "filter": {
+    "Hotel[Hotel]": "ML"
+   }
+  },
+  {
+   "id": "faults",
+   "dax": "[Faults]",
+   "value": 3082,
+   "tol": 0,
+   "source": "faults.csv rows"
+  },
+  {
+   "id": "open_faults",
+   "dax": "[Open Faults]",
+   "value": 14,
+   "tol": 0,
+   "source": "not released at the as-of time"
+  },
+  {
+   "id": "med_total",
+   "dax": "[Report To Ready Hours]",
+   "value": 19.4,
+   "tol": 0.005,
+   "source": "median, released, not planned"
+  },
+  {
+   "id": "med_accept",
+   "dax": "[Hours To Accept]",
+   "value": 0.55,
+   "tol": 0.005,
+   "source": "median, released, not planned"
+  },
+  {
+   "id": "med_fix",
+   "dax": "[Hours To Fix]",
+   "value": 2.3833333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned"
+  },
+  {
+   "id": "med_inspect",
+   "dax": "[Hours To Inspect]",
+   "value": 2.95,
+   "tol": 0.005,
+   "source": "median, released, not planned"
+  },
+  {
+   "id": "urgent_total",
+   "dax": "CALCULATE ( [Report To Ready Hours], 'Fault'[Priority] = \"Urgent\" )",
+   "value": 4.283333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent"
+   }
+  },
+  {
+   "id": "urgent_accept",
+   "dax": "CALCULATE ( [Hours To Accept], 'Fault'[Priority] = \"Urgent\" )",
+   "value": 0.15,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent"
+   }
+  },
+  {
+   "id": "urgent_fix",
+   "dax": "CALCULATE ( [Hours To Fix], 'Fault'[Priority] = \"Urgent\" )",
+   "value": 1.1166666666666667,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent"
+   }
+  },
+  {
+   "id": "urgent_inspect",
+   "dax": "CALCULATE ( [Hours To Inspect], 'Fault'[Priority] = \"Urgent\" )",
+   "value": 2.433333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent"
+   }
+  },
+  {
+   "id": "urgent_KL_total",
+   "dax": "CALCULATE ( [Report To Ready Hours], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"KL\" )",
+   "value": 3.1,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "KL"
+   }
+  },
+  {
+   "id": "urgent_KL_accept",
+   "dax": "CALCULATE ( [Hours To Accept], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"KL\" )",
+   "value": 0.11666666666666667,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "KL"
+   }
+  },
+  {
+   "id": "urgent_KL_fix",
+   "dax": "CALCULATE ( [Hours To Fix], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"KL\" )",
+   "value": 1.2,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "KL"
+   }
+  },
+  {
+   "id": "urgent_KL_inspect",
+   "dax": "CALCULATE ( [Hours To Inspect], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"KL\" )",
+   "value": 1.4333333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "KL"
+   }
+  },
+  {
+   "id": "urgent_GT_total",
+   "dax": "CALCULATE ( [Report To Ready Hours], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"GT\" )",
+   "value": 5.233333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "GT"
+   }
+  },
+  {
+   "id": "urgent_GT_accept",
+   "dax": "CALCULATE ( [Hours To Accept], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"GT\" )",
+   "value": 0.16666666666666666,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "GT"
+   }
+  },
+  {
+   "id": "urgent_GT_fix",
+   "dax": "CALCULATE ( [Hours To Fix], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"GT\" )",
+   "value": 1.1333333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "GT"
+   }
+  },
+  {
+   "id": "urgent_GT_inspect",
+   "dax": "CALCULATE ( [Hours To Inspect], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"GT\" )",
+   "value": 3.8666666666666667,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "GT"
+   }
+  },
+  {
+   "id": "urgent_LK_total",
+   "dax": "CALCULATE ( [Report To Ready Hours], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"LK\" )",
+   "value": 4.3,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "LK"
+   }
+  },
+  {
+   "id": "urgent_LK_accept",
+   "dax": "CALCULATE ( [Hours To Accept], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"LK\" )",
+   "value": 0.15,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "LK"
+   }
+  },
+  {
+   "id": "urgent_LK_fix",
+   "dax": "CALCULATE ( [Hours To Fix], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"LK\" )",
+   "value": 1.075,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "LK"
+   }
+  },
+  {
+   "id": "urgent_LK_inspect",
+   "dax": "CALCULATE ( [Hours To Inspect], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"LK\" )",
+   "value": 2.658333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "LK"
+   }
+  },
+  {
+   "id": "urgent_ML_total",
+   "dax": "CALCULATE ( [Report To Ready Hours], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"ML\" )",
+   "value": 7.833333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "ML"
+   }
+  },
+  {
+   "id": "urgent_ML_accept",
+   "dax": "CALCULATE ( [Hours To Accept], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"ML\" )",
+   "value": 0.16666666666666666,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "ML"
+   }
+  },
+  {
+   "id": "urgent_ML_fix",
+   "dax": "CALCULATE ( [Hours To Fix], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"ML\" )",
+   "value": 1.1,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "ML"
+   }
+  },
+  {
+   "id": "urgent_ML_inspect",
+   "dax": "CALCULATE ( [Hours To Inspect], 'Fault'[Priority] = \"Urgent\", 'Hotel'[Hotel] = \"ML\" )",
+   "value": 4.483333333333333,
+   "tol": 0.005,
+   "source": "median, released, not planned, urgent",
+   "filter": {
+    "Fault[Priority]": "Urgent",
+    "Hotel[Hotel]": "ML"
+   }
+  },
+  {
+   "id": "target_Urgent",
+   "dax": "CALCULATE ( [On Target], 'Fault'[Priority] = \"Urgent\" )",
+   "value": 0.5664160401002506,
+   "tol": 0.0001,
+   "source": "fixed faults that met the target",
+   "filter": {
+    "Fault[Priority]": "Urgent"
+   }
+  },
+  {
+   "id": "target_Tonight",
+   "dax": "CALCULATE ( [On Target], 'Fault'[Priority] = \"Tonight\" )",
+   "value": 0.8494897959183674,
+   "tol": 0.0001,
+   "source": "fixed faults that met the target",
+   "filter": {
+    "Fault[Priority]": "Tonight"
+   }
+  },
+  {
+   "id": "target_Minor",
+   "dax": "CALCULATE ( [On Target], 'Fault'[Priority] = \"Minor\" )",
+   "value": 0.9124472573839663,
+   "tol": 0.0001,
+   "source": "fixed faults that met the target",
+   "filter": {
+    "Fault[Priority]": "Minor"
+   }
+  },
+  {
+   "id": "repeats",
+   "dax": "[Repeat Faults]",
+   "value": 446,
+   "tol": 0,
+   "source": "same room and fault group within 30 days of release, planned left out"
+  },
+  {
+   "id": "repeat_share",
+   "dax": "[Repeat Share]",
+   "value": 0.15211459754433834,
+   "tol": 0.0001,
+   "source": "of faults, planned left out"
+  },
+  {
+   "id": "first_time",
+   "dax": "[Fixed First Time]",
+   "value": 0.7924731182795699,
+   "tol": 0.0001,
+   "source": "not sent back, not repeated in 30 days; released at least 30 days ago"
+  },
+  {
+   "id": "first_time_base",
+   "dax": "[Judged Faults]",
+   "value": 2790,
+   "tol": 0,
+   "source": "denominator of first_time"
+  },
+  {
+   "id": "repeat_ac",
+   "dax": "CALCULATE ( [Repeat Share], 'Fault'[FaultGroup] = \"Air conditioning\" )",
+   "value": 0.2401010951979781,
+   "tol": 0.0001,
+   "source": "air conditioning",
+   "filter": {
+    "Fault[FaultGroup]": "Air conditioning"
+   }
+  },
+  {
+   "id": "repeat_kl789",
+   "dax": "CALCULATE ( [Repeat Share], 'Fault'[FaultGroup] = \"Air conditioning\", 'Hotel'[Hotel] = \"KL\", 'Room'[Floor] IN { 7, 8, 9 } )",
+   "value": 0.38323353293413176,
+   "tol": 0.0001,
+   "source": "air conditioning, Kuala Lumpur floors 7 to 9",
+   "filter": {
+    "Fault[FaultGroup]": "Air conditioning",
+    "Hotel[Hotel]": "KL",
+    "Room[Floor]": [
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "ly_event_nights",
+   "dax": "CALCULATE ( [Matched Nights], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same event\" )",
+   "value": 1307,
+   "tol": 0,
+   "source": "2026 nights with a match, Same event",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same event"
+   }
+  },
+  {
+   "id": "ly_event_distinct",
+   "dax": "CALCULATE ( [Different Last Year Nights], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same event\" )",
+   "value": 1140,
+   "tol": 0,
+   "source": "different 2025 nights behind the matches, Same event",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same event"
+   }
+  },
+  {
+   "id": "ly_event_ty_revpar",
+   "dax": "CALCULATE ( [RevPAR Matched], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same event\" )",
+   "value": 133.64295752415572,
+   "tol": 0.005,
+   "source": "2026, matched nights only, Same event",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same event"
+   }
+  },
+  {
+   "id": "ly_event_revpar",
+   "dax": "CALCULATE ( [RevPAR Last Year], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same event\" )",
+   "value": 128.2648032143884,
+   "tol": 0.005,
+   "source": "Same event",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same event"
+   }
+  },
+  {
+   "id": "ly_event_change",
+   "dax": "CALCULATE ( [RevPAR Change], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same event\" )",
+   "value": 0.041930086625385554,
+   "tol": 0.0001,
+   "source": "Same event",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same event"
+   }
+  },
+  {
+   "id": "ly_weekday_nights",
+   "dax": "CALCULATE ( [Matched Nights], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same weekday\" )",
+   "value": 1436,
+   "tol": 0,
+   "source": "2026 nights with a match, Same weekday",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same weekday"
+   }
+  },
+  {
+   "id": "ly_weekday_distinct",
+   "dax": "CALCULATE ( [Different Last Year Nights], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same weekday\" )",
+   "value": 1436,
+   "tol": 0,
+   "source": "different 2025 nights behind the matches, Same weekday",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same weekday"
+   }
+  },
+  {
+   "id": "ly_weekday_ty_revpar",
+   "dax": "CALCULATE ( [RevPAR Matched], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same weekday\" )",
+   "value": 136.1568885358635,
+   "tol": 0.005,
+   "source": "2026, matched nights only, Same weekday",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same weekday"
+   }
+  },
+  {
+   "id": "ly_weekday_revpar",
+   "dax": "CALCULATE ( [RevPAR Last Year], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same weekday\" )",
+   "value": 129.3657704561283,
+   "tol": 0.005,
+   "source": "Same weekday",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same weekday"
+   }
+  },
+  {
+   "id": "ly_weekday_change",
+   "dax": "CALCULATE ( [RevPAR Change], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same weekday\" )",
+   "value": 0.05249547894926532,
+   "tol": 0.0001,
+   "source": "Same weekday",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same weekday"
+   }
+  },
+  {
+   "id": "ly_date_nights",
+   "dax": "CALCULATE ( [Matched Nights], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same date\" )",
+   "value": 1436,
+   "tol": 0,
+   "source": "2026 nights with a match, Same date",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same date"
+   }
+  },
+  {
+   "id": "ly_date_distinct",
+   "dax": "CALCULATE ( [Different Last Year Nights], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same date\" )",
+   "value": 1436,
+   "tol": 0,
+   "source": "different 2025 nights behind the matches, Same date",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same date"
+   }
+  },
+  {
+   "id": "ly_date_ty_revpar",
+   "dax": "CALCULATE ( [RevPAR Matched], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same date\" )",
+   "value": 136.1568885358635,
+   "tol": 0.005,
+   "source": "2026, matched nights only, Same date",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same date"
+   }
+  },
+  {
+   "id": "ly_date_revpar",
+   "dax": "CALCULATE ( [RevPAR Last Year], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same date\" )",
+   "value": 129.38110972318958,
+   "tol": 0.005,
+   "source": "Same date",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same date"
+   }
+  },
+  {
+   "id": "ly_date_change",
+   "dax": "CALCULATE ( [RevPAR Change], 'Date'[Year] = 2026, 'Last Year Basis'[Basis] = \"Same date\" )",
+   "value": 0.052370696364953506,
+   "tol": 0.0001,
+   "source": "Same date",
+   "filter": {
+    "Date[Year]": 2026,
+    "Last Year Basis": "Same date"
+   }
+  },
+  {
+   "id": "ly_mar_event",
+   "dax": "CALCULATE ( [RevPAR Change], 'Date'[Month No] = 202603, 'Last Year Basis'[Basis] = \"Same event\" )",
+   "value": 0.02275580218894513,
+   "tol": 0.0001,
+   "source": "March 2026, event",
+   "filter": {
+    "Date[Month No]": 202603,
+    "Last Year Basis": "Same event"
+   }
+  },
+  {
+   "id": "ly_mar_weekday",
+   "dax": "CALCULATE ( [RevPAR Change], 'Date'[Month No] = 202603, 'Last Year Basis'[Basis] = \"Same weekday\" )",
+   "value": 0.2647787713621723,
+   "tol": 0.0001,
+   "source": "March 2026, weekday",
+   "filter": {
+    "Date[Month No]": 202603,
+    "Last Year Basis": "Same weekday"
+   }
+  },
+  {
+   "id": "ly_mar_date",
+   "dax": "CALCULATE ( [RevPAR Change], 'Date'[Month No] = 202603, 'Last Year Basis'[Basis] = \"Same date\" )",
+   "value": 0.288198309182202,
+   "tol": 0.0001,
+   "source": "March 2026, date",
+   "filter": {
+    "Date[Month No]": 202603,
+    "Last Year Basis": "Same date"
+   }
+  },
+  {
+   "id": "ahead_booked",
+   "dax": "[Rooms Booked]",
+   "value": 4991,
+   "tol": 0,
+   "source": "snapshot 26 Dec 2026, nights 26 Dec 2026 to 31 Jan 2027"
+  },
+  {
+   "id": "ahead_pickup",
+   "dax": "[Pickup 7 Days]",
+   "value": 2009,
+   "tol": 0,
+   "source": "against snapshot 19 Dec 2026"
+  },
+  {
+   "id": "ahead_can",
+   "dax": "[Rooms We Can Sell]",
+   "value": 23413,
+   "tol": 0,
+   "source": "owned minus open out-of-order blocks"
+  },
+  {
+   "id": "ahead_pace",
+   "dax": "[Pace]",
+   "value": -100,
+   "tol": 0,
+   "source": "booked now minus booked at the same distance last year, matched nights"
+  },
+  {
+   "id": "ahead_expected_occ",
+   "dax": "[Expected Occupancy]",
+   "value": 0.5956519882116773,
+   "tol": 0.0001,
+   "source": "booked plus last year's later bookings, capped"
+  },
+  {
+   "id": "quiet",
+   "dax": "[Quiet Nights]",
+   "value": 56,
+   "tol": 0,
+   "source": "expected occupancy at least 10 points under the hotel's own average of the last 12 months, both on rooms that can be sold"
+  },
+  {
+   "id": "ahead_nomatch",
+   "dax": "[Nights Without A Match]",
+   "value": 0,
+   "tol": 0,
+   "source": "no last-year booking record"
+  },
+  {
+   "id": "open_blocks",
+   "dax": "[Rooms Blocked Now]",
+   "value": 18,
+   "tol": 0,
+   "source": "blocks.csv not returned"
+  },
+  {
+   "id": "open_ooo",
+   "dax": "[Out Of Order Now]",
+   "value": 15,
+   "tol": 0,
+   "source": "of which out of order"
+  },
+  {
+   "id": "late_blocks",
+   "dax": "[Blocks Past Return Date]",
+   "value": 3,
+   "tol": 0,
+   "source": "return date today or earlier"
+  }
+ ]
+}

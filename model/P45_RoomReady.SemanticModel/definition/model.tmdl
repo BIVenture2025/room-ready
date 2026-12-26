@@ -1,0 +1,30 @@
+model Model
+	culture: en-MY
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-MY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["SiteUrl","HotelFile","ListRows","SiteTime","Limits","Bookings","AsOfDate","HotelRows","NightRows","CalendarRows","BlockRows","Hotel","Room","Date","Room Night","Block Night","Fault","Block","Last Year Basis","Last Year Match","Coming Night","Step","Setting","Guide","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Hotel
+ref table Room
+ref table Date
+ref table 'Room Night'
+ref table 'Block Night'
+ref table Fault
+ref table Block
+ref table 'Last Year Basis'
+ref table 'Last Year Match'
+ref table 'Coming Night'
+ref table Step
+ref table Setting
+ref table Guide
+ref table _Measures
+

@@ -1,0 +1,35 @@
+/// The three steps between a report and a room that is ready.
+table Step
+	lineageTag: 1861873c-0b86-5911-b377-c6b7ae25dab4
+
+	column Step
+		isKey
+		dataType: string
+		lineageTag: 98c218df-3994-5a26-b349-6e9523b32402
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: StepOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column StepOrder
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: f967b31b-c787-564a-8447-0591d2b0ce7a
+		summarizeBy: none
+		sourceColumn: StepOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Step = m
+		mode: import
+		source =
+				let
+				    Raw = #table({"Step", "StepOrder"}, {{"Wait to accept", 1}, {"Repair", 2}, {"Wait for inspection", 3}}),
+				    Result = Table.TransformColumnTypes(Raw, {{"Step", type text}, {"StepOrder", Int64.Type}})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,114 @@
+/// One row per closed night, hotel and basis, beside its night last year. Nights without a match have no row.
+table 'Last Year Match'
+	lineageTag: 72b30002-14f0-5411-8b97-4ebd0a220449
+
+	column Hotel
+		dataType: string
+		isHidden
+		lineageTag: 2da06185-2c59-5e45-b1f7-4f601723ef3b
+		summarizeBy: none
+		sourceColumn: Hotel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StayDate
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 6b791d29-41dc-5105-a665-c6f9399396ed
+		summarizeBy: none
+		sourceColumn: StayDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Basis
+		dataType: string
+		isHidden
+		lineageTag: 1bb2f351-9978-5756-8432-2c009219916f
+		summarizeBy: none
+		sourceColumn: Basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearNight
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 567b2c3e-2d52-57d2-a303-5e01335ff457
+		summarizeBy: none
+		sourceColumn: LastYearNight
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearKey
+		dataType: string
+		isHidden
+		lineageTag: f2baef03-6f91-51b5-a88c-a5c4934d21d8
+		summarizeBy: none
+		sourceColumn: LastYearKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsOwned
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 79852623-718d-57a7-aba3-933395154c5f
+		summarizeBy: none
+		sourceColumn: RoomsOwned
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomRevenue
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: a90162b4-51db-59c6-bac9-18c7d7564627
+		summarizeBy: none
+		sourceColumn: RoomRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearRooms
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: e03d22d5-6b7e-5126-9c45-69fc10177d20
+		summarizeBy: none
+		sourceColumn: LastYearRooms
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearRevenue
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 0d9e2574-195b-57c1-9188-8cf61ab10f66
+		summarizeBy: none
+		sourceColumn: LastYearRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Year Match' = m
+		mode: import
+		source =
+				let
+				    Nights = Table.Buffer(Table.SelectColumns(NightRows, {"Hotel", "StayDate", "RoomsOwned", "RoomRevenue"})),
+				    WithGroup = Table.ExpandTableColumn(Table.NestedJoin(Nights, {"Hotel"}, HotelRows, {"Hotel"}, "H", JoinKind.LeftOuter), "H", {"SchoolGroup"}),
+				    Links = Table.SelectColumns(CalendarRows, {"Date", "SchoolGroup", "LastYearNight"}),
+				    Event = Table.ExpandTableColumn(Table.NestedJoin(WithGroup, {"StayDate", "SchoolGroup"}, Links, {"Date", "SchoolGroup"}, "C", JoinKind.LeftOuter), "C", {"LastYearNight"}),
+				    ByEvent = Table.AddColumn(Event, "Basis", each "Same event", type text),
+				    ByWeekday = Table.AddColumn(Table.AddColumn(WithGroup, "LastYearNight", each Date.AddDays([StayDate], -364), type date), "Basis", each "Same weekday", type text),
+				    ByDate = Table.AddColumn(Table.AddColumn(WithGroup, "LastYearNight", each Date.AddYears([StayDate], -1), type date), "Basis", each "Same date", type text),
+				    All = Table.Combine({ByEvent, ByWeekday, ByDate}),
+				    YearBefore = Table.SelectRows(All, each [LastYearNight] <> null and Date.Year([LastYearNight]) = Date.Year([StayDate]) - 1),
+				    Matched = Table.NestedJoin(YearBefore, {"Hotel", "LastYearNight"}, Nights, {"Hotel", "StayDate"}, "L", JoinKind.Inner),
+				    Values = Table.ExpandTableColumn(Matched, "L", {"RoomsOwned", "RoomRevenue"}, {"LastYearRooms", "LastYearRevenue"}),
+				    Key = Table.AddColumn(Values, "LastYearKey", each [Hotel] & " " & Date.ToText([LastYearNight], [Format="yyyy-MM-dd", Culture="en-US"]), type text),
+				    Kept = Table.SelectColumns(Key, {"Hotel", "StayDate", "Basis", "LastYearNight", "LastYearKey", "RoomsOwned", "RoomRevenue", "LastYearRooms", "LastYearRevenue"}),
+				    Result = Table.TransformColumnTypes(Kept, {{"LastYearNight", type date}, {"LastYearRooms", Int64.Type}, {"LastYearRevenue", type number}})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

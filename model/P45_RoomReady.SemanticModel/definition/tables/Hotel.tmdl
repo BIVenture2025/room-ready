@@ -1,0 +1,59 @@
+/// One row per hotel.
+table Hotel
+	lineageTag: 28f6d08d-0ae2-504d-a4ad-025e62f39dca
+
+	column Hotel
+		isKey
+		dataType: string
+		isHidden
+		lineageTag: ba2e16ba-1d59-5b74-bf22-642a0aef2efb
+		summarizeBy: none
+		sourceColumn: Hotel
+
+		annotation SummarizationSetBy = Automatic
+
+	column HotelName
+		dataType: string
+		lineageTag: 304d7b76-1bd8-50b7-a59c-6ba4a9fbb036
+		summarizeBy: none
+		sourceColumn: HotelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: e224d116-8919-503c-8a36-11a89b11c919
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rooms
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 32c212e0-0905-5345-9277-4a74327574ea
+		summarizeBy: none
+		sourceColumn: Rooms
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchoolGroup
+		dataType: string
+		isHidden
+		lineageTag: 67e251a4-de58-5da9-b23b-413094e45dc5
+		summarizeBy: none
+		sourceColumn: SchoolGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Hotel = m
+		mode: import
+		source =
+				let
+				    Result = HotelRows
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

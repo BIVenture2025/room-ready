@@ -1,0 +1,38 @@
+{
+  "name": "PowerBI_Theme_Korea_Obangsaek.json",
+  "background": "#FAFAF8",
+  "foreground": "#1A1A18",
+  "tableAccent": "#0047A0",
+  "dataColors": [
+    "#2B5DA8",
+    "#2E7D5B",
+    "#E0A93E",
+    "#7D4A8D",
+    "#6FB2C1",
+    "#C84250",
+    "#8C9F5F",
+    "#33322E"
+  ],
+  "good": "#2E7D5B",
+  "bad": "#C84250",
+  "neutral": "#8C8F94",
+  "maximum": "#0047A0",
+  "center": "#6E93C6",
+  "minimum": "#D9E4F2",
+  "visualStyles": {
+    "cardVisual": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

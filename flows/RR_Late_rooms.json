@@ -1,0 +1,223 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_sharepointonline": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "tsr_sharepointonline"
+    },
+    "api": {
+     "name": "shared_sharepointonline"
+    }
+   },
+   "shared_office365": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "tsr_office365"
+    },
+    "api": {
+     "name": "shared_office365"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "RR Site URL (tsr_RRSiteUrl)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "tsr_RRSiteUrl"
+     }
+    },
+    "RR App link (tsr_RRAppLink)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "tsr_RRAppLink"
+     }
+    }
+   },
+   "triggers": {
+    "Recurrence": {
+     "type": "Recurrence",
+     "recurrence": {
+      "frequency": "Day",
+      "interval": 1,
+      "timeZone": "Singapore Standard Time",
+      "schedule": {
+       "hours": [
+        "8"
+       ],
+       "minutes": [
+        0
+       ]
+      }
+     }
+    }
+   },
+   "actions": {
+    "Hotels": {
+     "runAfter": {},
+     "type": "OpenApiConnection",
+     "inputs": {
+      "host": {
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+       "connectionName": "shared_sharepointonline",
+       "operationId": "GetItems"
+      },
+      "parameters": {
+       "dataset": "@parameters('RR Site URL (tsr_RRSiteUrl)')",
+       "table": "RR_Hotels",
+       "$top": 50
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Each_hotel": {
+     "runAfter": {
+      "Hotels": [
+       "Succeeded"
+      ]
+     },
+     "type": "Foreach",
+     "foreach": "@outputs('Hotels')?['body/value']",
+     "runtimeConfiguration": {
+      "concurrency": {
+       "repetitions": 1
+      }
+     },
+     "actions": {
+      "Late_blocks": {
+       "runAfter": {},
+       "type": "OpenApiConnection",
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline",
+         "operationId": "GetItems"
+        },
+        "parameters": {
+         "dataset": "@parameters('RR Site URL (tsr_RRSiteUrl)')",
+         "table": "RR_Blocks",
+         "$filter": "IsOpen eq 'Yes' and Hotel eq '@{items('Each_hotel')?['Title']}' and ReturnDate lt '@{convertToUtc(startOfDay(convertFromUtc(utcNow(),'Singapore Standard Time')),'Singapore Standard Time')}'",
+         "$top": 200,
+         "$orderby": "ReturnDate asc"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Any_late": {
+       "runAfter": {
+        "Late_blocks": [
+         "Succeeded"
+        ]
+       },
+       "type": "If",
+       "expression": {
+        "and": [
+         {
+          "greater": [
+           "@length(outputs('Late_blocks')?['body/value'])",
+           0
+          ]
+         }
+        ]
+       },
+       "actions": {
+        "Rows": {
+         "runAfter": {},
+         "type": "Select",
+         "inputs": {
+          "from": "@outputs('Late_blocks')?['body/value']",
+          "select": {
+           "Room": "@item()?['Room']",
+           "Reason": "@item()?['Reason']",
+           "Status": "@item()?['BlockType']",
+           "Was due": "@formatDateTime(item()?['ReturnDate'],'d MMM yyyy')",
+           "Set by": "@item()?['SetBy']"
+          }
+         }
+        },
+        "Table": {
+         "runAfter": {
+          "Rows": [
+           "Succeeded"
+          ]
+         },
+         "type": "Table",
+         "inputs": {
+          "from": "@body('Rows')",
+          "format": "HTML"
+         }
+        },
+        "Email_manager": {
+         "runAfter": {
+          "Table": [
+           "Succeeded"
+          ]
+         },
+         "type": "OpenApiConnection",
+         "inputs": {
+          "host": {
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+           "connectionName": "shared_office365",
+           "operationId": "SendEmailV2"
+          },
+          "parameters": {
+           "emailMessage/To": "@items('Each_hotel')?['ManagerMail']",
+           "emailMessage/Subject": "@{items('Each_hotel')?['HotelName']}: @{length(outputs('Late_blocks')?['body/value'])} room(s) past the return date",
+           "emailMessage/Body": "<p>These rooms at @{items('Each_hotel')?['HotelName']} should be back on sale. Set a new return date with the reason, or mark the room as back.</p>@{body('Table')}<p><a href=\"@{parameters('RR App link (tsr_RRAppLink)')}\">Open Blocked rooms</a></p><p style=\"color:#55564F\">Synthetic data for a fictional hotel group.</p>",
+           "emailMessage/Importance": "Normal"
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Log_late": {
+         "runAfter": {
+          "Email_manager": [
+           "Succeeded"
+          ]
+         },
+         "type": "OpenApiConnection",
+         "inputs": {
+          "host": {
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+           "connectionName": "shared_sharepointonline",
+           "operationId": "PostItem"
+          },
+          "parameters": {
+           "dataset": "@parameters('RR Site URL (tsr_RRSiteUrl)')",
+           "table": "RR_StatusLog",
+           "item/Title": "Late rooms",
+           "item/RefID": "Daily",
+           "item/Hotel": "@items('Each_hotel')?['Title']",
+           "item/Room": "",
+           "item/Detail": "Email to @{items('Each_hotel')?['ManagerMail']}: @{length(outputs('Late_blocks')?['body/value'])} room(s)",
+           "item/LoggedAt": "@utcNow()"
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        }
+       },
+       "else": {
+        "actions": {}
+       }
+      }
+     }
+    }
+   },
+   "outputs": {}
+  }
+ },
+ "schemaVersion": "1.0.0.0"
+}

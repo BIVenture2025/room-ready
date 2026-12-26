@@ -1,0 +1,190 @@
+/// One row per hotel and coming night: bookings held now, a week ago and at the same distance last year.
+table 'Coming Night'
+	lineageTag: bca40aad-315f-577e-b829-97b48918d18e
+
+	column Hotel
+		dataType: string
+		isHidden
+		lineageTag: 9bce6104-38f6-5d9c-ad02-fa7da919b5f7
+		summarizeBy: none
+		sourceColumn: Hotel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StayDate
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: c91fc773-3c87-5308-9b70-93c1d1f6876d
+		summarizeBy: none
+		sourceColumn: StayDate
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The coming night, short form.
+	column Night
+		dataType: dateTime
+		formatString: d mmm
+		lineageTag: 3d52e624-7350-5e29-bcc2-1931264b0d37
+		summarizeBy: none
+		sourceColumn: Night
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotDate
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 59806331-a995-58b0-84b1-e38433d0b0d5
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsBooked
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: fcd31953-18ff-5646-a874-6c15e503d1c6
+		summarizeBy: none
+		sourceColumn: RoomsBooked
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsBookedWeekAgo
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 4db9bbec-8276-5c86-940e-71ad217a2a7d
+		summarizeBy: none
+		sourceColumn: RoomsBookedWeekAgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsBookedLastYear
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 32d07fdc-1876-52a4-ab07-2bfbc73648aa
+		summarizeBy: none
+		sourceColumn: RoomsBookedLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsCanSell
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: ed893ae6-1ca1-52a1-b5a0-4139c4623640
+		summarizeBy: none
+		sourceColumn: RoomsCanSell
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsExpected
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 17bdd2a4-2096-5450-b046-8d047799c1ff
+		summarizeBy: none
+		sourceColumn: RoomsExpected
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsFree
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 151a71ad-0b6a-5655-a740-6e3666a7a946
+		summarizeBy: none
+		sourceColumn: RoomsFree
+
+		annotation SummarizationSetBy = Automatic
+
+	column HasMatch
+		dataType: string
+		isHidden
+		lineageTag: 9a1b74cf-b10d-5bfb-b15a-20bfa642f006
+		summarizeBy: none
+		sourceColumn: HasMatch
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsQuiet
+		dataType: string
+		lineageTag: 2cb05a44-85d1-5e1b-ad1f-52ce98e9df5f
+		summarizeBy: none
+		sourceColumn: IsQuiet
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Yes for the longest run of quiet nights of the hotel; the first one when two are equal.
+	column IsBestRun
+		dataType: string
+		lineageTag: d689cfe5-24b1-5f2f-b276-15ba001df9cc
+		summarizeBy: none
+		sourceColumn: IsBestRun
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOrder
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: d9bf2c89-4a4a-54bb-9dd8-94e39c89eca7
+		summarizeBy: none
+		sourceColumn: WeekOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		lineageTag: f89e38d2-a120-57b4-9f3b-ea2e57df4e1b
+		summarizeBy: none
+		sourceColumn: Week
+		sortByColumn: WeekOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Coming Night' = m
+		mode: import
+		source =
+				let
+				    Today = AsOfDate,
+				    Limit = Limits,
+				    Books = Table.Buffer(Bookings),
+				    Nights = Table.Buffer(Table.SelectColumns(NightRows, {"Hotel", "StayDate", "RoomsOwned", "RoomsOutOfOrder", "RoomsSold"})),
+				    LastTwelve = Table.SelectRows(Nights, each [StayDate] >= Date.AddYears(Today, -1)),
+				    Averages = Table.Buffer(Table.Group(LastTwelve, {"Hotel"}, {{"QuietLimit", each List.Sum([RoomsSold]) / (List.Sum([RoomsOwned]) - List.Sum([RoomsOutOfOrder])) - Limit[QuietPoints] / 100, type number}})),
+				    OpenBlocks = Table.Buffer(Table.SelectRows(BlockRows, each [IsOpen] = "Yes" and [BlockType] = "Out of order")),
+				    Now = Table.SelectRows(Books, each [SnapshotDate] = Today and [StayDate] >= Today),
+				    WeekAgo = Table.SelectRows(Books, each [SnapshotDate] = Date.AddDays(Today, -7)),
+				    AddWeek = Table.ExpandTableColumn(Table.NestedJoin(Now, {"Hotel", "StayDate"}, WeekAgo, {"Hotel", "StayDate"}, "W", JoinKind.LeftOuter), "W", {"RoomsBooked"}, {"RoomsBookedWeekAgo"}),
+				    AddHotel = Table.ExpandTableColumn(Table.NestedJoin(AddWeek, {"Hotel"}, HotelRows, {"Hotel"}, "H", JoinKind.LeftOuter), "H", {"Rooms", "SchoolGroup"}),
+				    AddLimit = Table.ExpandTableColumn(Table.NestedJoin(AddHotel, {"Hotel"}, Averages, {"Hotel"}, "A", JoinKind.LeftOuter), "A", {"QuietLimit"}),
+				    AddLink = Table.ExpandTableColumn(Table.NestedJoin(AddLimit, {"StayDate", "SchoolGroup"}, CalendarRows, {"Date", "SchoolGroup"}, "C", JoinKind.LeftOuter), "C", {"LastYearNight"}),
+				    AddDistance = Table.AddColumn(AddLink, "LastYearSnapshot", each if [LastYearNight] = null then null else Date.AddDays([LastYearNight], - Duration.Days([StayDate] - Today)), type date),
+				    AddHeld = Table.ExpandTableColumn(Table.NestedJoin(AddDistance, {"LastYearSnapshot", "Hotel", "LastYearNight"}, Books, {"SnapshotDate", "Hotel", "StayDate"}, "B", JoinKind.LeftOuter), "B", {"RoomsBooked"}, {"RoomsBookedLastYear"}),
+				    AddFinal = Table.ExpandTableColumn(Table.NestedJoin(AddHeld, {"Hotel", "LastYearNight"}, Nights, {"Hotel", "StayDate"}, "N", JoinKind.LeftOuter), "N", {"RoomsSold"}, {"SoldLastYear"}),
+				    AddCan = Table.AddColumn(AddFinal, "RoomsCanSell", (Night) => Night[Rooms] - Table.RowCount(Table.SelectRows(OpenBlocks, each [Hotel] = Night[Hotel] and ([ReturnDate] > Night[StayDate] or [ReturnState] = "Late"))), Int64.Type),
+				    AddMatch = Table.AddColumn(AddCan, "HasMatch", each if [RoomsBookedLastYear] = null or [SoldLastYear] = null then "No" else "Yes", type text),
+				    AddExpected = Table.AddColumn(AddMatch, "RoomsExpected", each if [HasMatch] = "No" then null else List.Min({[RoomsCanSell], [RoomsBooked] + List.Max({0, [SoldLastYear] - [RoomsBookedLastYear]})}), Int64.Type),
+				    AddFree = Table.AddColumn(AddExpected, "RoomsFree", each if [RoomsExpected] = null then null else [RoomsCanSell] - [RoomsExpected], Int64.Type),
+				    AddQuiet = Table.AddColumn(AddFree, "IsQuiet", each if [RoomsExpected] <> null and [RoomsExpected] / [RoomsCanSell] <= [QuietLimit] then "Yes" else "No", type text),
+				    Ordered = Table.Buffer(Table.Sort(AddQuiet, {{"Hotel", Order.Ascending}, {"StayDate", Order.Ascending}})),
+				    Runs = Table.Group(Ordered, {"Hotel", "IsQuiet"}, {{"RunStart", each List.Min([StayDate]), type date}, {"RunNights", each Table.RowCount(_), Int64.Type}}, GroupKind.Local),
+				    QuietRuns = Table.Buffer(Table.Sort(Table.SelectRows(Runs, each [IsQuiet] = "Yes"), {{"Hotel", Order.Ascending}, {"RunNights", Order.Descending}, {"RunStart", Order.Ascending}})),
+				    BestRuns = Table.Buffer(Table.Distinct(QuietRuns, {"Hotel"})),
+				    AddRun = Table.ExpandTableColumn(Table.NestedJoin(Ordered, {"Hotel"}, BestRuns, {"Hotel"}, "R", JoinKind.LeftOuter), "R", {"RunStart", "RunNights"}),
+				    AddBest = Table.AddColumn(AddRun, "IsBestRun", each if [RunStart] <> null and [StayDate] >= [RunStart] and [StayDate] < Date.AddDays([RunStart], [RunNights]) then "Yes" else "No", type text),
+				    AddWeekStart = Table.AddColumn(AddBest, "WeekStart", each List.Max({Date.StartOfWeek([StayDate], Day.Monday), Today}), type date),
+				    AddWeekOrder = Table.AddColumn(AddWeekStart, "WeekOrder", each Duration.Days([WeekStart] - Today), Int64.Type),
+				    AddWeekText = Table.AddColumn(AddWeekOrder, "Week", each "from " & Date.ToText([WeekStart], [Format="d MMM", Culture="en-US"]), type text),
+				    AddNight = Table.AddColumn(AddWeekText, "Night", each [StayDate], type date),
+				    Kept = Table.SelectColumns(AddNight, {"Hotel", "StayDate", "Night", "SnapshotDate", "RoomsBooked", "RoomsBookedWeekAgo", "RoomsBookedLastYear", "RoomsCanSell", "RoomsExpected", "RoomsFree", "HasMatch", "IsQuiet", "IsBestRun", "WeekOrder", "Week"}),
+				    Result = Table.TransformColumnTypes(Kept, {{"RoomsBookedWeekAgo", Int64.Type}, {"RoomsBookedLastYear", Int64.Type}})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

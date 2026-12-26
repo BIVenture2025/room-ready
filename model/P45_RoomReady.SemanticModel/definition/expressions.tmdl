@@ -1,0 +1,122 @@
+expression SiteUrl = "https://<yourtenant>.sharepoint.com/sites/RoomReady" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 906a90ee-e8da-5d43-bc90-b94bfb777d2d
+
+	annotation PBI_ResultType = Text
+
+expression HotelFile =
+		(FileName as text) as table =>
+		let
+		    Files = SharePoint.Files(SiteUrl, [ApiVersion=15]),
+		    Found = Table.SelectRows(Files, each [Name] = FileName and Text.Contains([Folder Path], "/Hotel System/")),
+		    Parsed = Csv.Document(Found{0}[Content], [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    Result = Table.PromoteHeaders(Parsed, [PromoteAllScalars=true])
+		in
+		    Result
+	lineageTag: 21df3fad-1d0f-5714-9080-9d7898c7702a
+
+	annotation PBI_ResultType = Function
+
+expression ListRows =
+		(ListName as text, ColumnNames as list) as table =>
+		let
+		    Site = SharePoint.Tables(SiteUrl, [Implementation="2.0", ViewMode="All"]),
+		    Items = Site{[Title=ListName]}[Items],
+		    Result = Table.SelectColumns(Items, ColumnNames)
+		in
+		    Result
+	lineageTag: 9e817de2-7d11-53b5-a48a-23a3c09a6475
+
+	annotation PBI_ResultType = Function
+
+expression SiteTime =
+		(Stamp as any) as nullable datetime =>
+		let
+		    Result = if Stamp = null then null else if Stamp is datetimezone then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(Stamp, 8)) else DateTime.From(Stamp)
+		in
+		    Result
+	lineageTag: e2342454-c398-5ed7-abc0-82f803b1d56e
+
+	annotation PBI_ResultType = Function
+
+expression Limits =
+		let
+		    Raw = ListRows("RR_Settings", {"Title", "SettingValue"}),
+		    Pairs = Table.RenameColumns(Raw, {{"Title", "Name"}, {"SettingValue", "Value"}}),
+		    Result = Record.FromTable(Table.Buffer(Pairs))
+		in
+		    Result
+	lineageTag: 1886c2a5-d4fa-5c6a-af3d-2d82e9a8ecd2
+
+	annotation PBI_ResultType = Record
+
+expression Bookings =
+		let
+		    Raw = HotelFile("on_the_books.csv"),
+		    Result = Table.TransformColumnTypes(Raw, {{"SnapshotDate", type date}, {"Hotel", type text}, {"StayDate", type date}, {"RoomsBooked", Int64.Type}}, "en-US")
+		in
+		    Result
+	lineageTag: b834a3e4-2518-5013-84b0-5466b8e5f455
+
+	annotation PBI_ResultType = Table
+
+expression AsOfDate =
+		let
+		    Result = List.Max(Bookings[SnapshotDate])
+		in
+		    Result
+	lineageTag: 50812206-15fc-5e6b-bf4f-08e1a9685980
+
+	annotation PBI_ResultType = Date
+
+expression HotelRows =
+		let
+		    Raw = ListRows("RR_Hotels", {"Title", "HotelName", "State", "Rooms", "SchoolGroup"}),
+		    Named = Table.RenameColumns(Raw, {{"Title", "Hotel"}}),
+		    Short = Table.TransformColumns(Named, {{"HotelName", each Text.Replace(_, "Tujuh Serai ", ""), type text}}),
+		    Result = Table.TransformColumnTypes(Short, {{"Hotel", type text}, {"State", type text}, {"Rooms", Int64.Type}, {"SchoolGroup", type text}}, "en-US")
+		in
+		    Result
+	lineageTag: b54abba8-f6fa-5fc1-914c-c4bcdd68ff76
+
+	annotation PBI_ResultType = Table
+
+expression NightRows =
+		let
+		    Raw = HotelFile("room_nights.csv"),
+		    Typed = Table.TransformColumnTypes(Raw, {{"Hotel", type text}, {"StayDate", type date}, {"RoomsOwned", Int64.Type}, {"RoomsOutOfOrder", Int64.Type}, {"RoomsSold", Int64.Type}, {"RoomRevenue", type number}, {"GuestsTurnedAway", Int64.Type}}, "en-US"),
+		    Lost = Table.AddColumn(Typed, "LostRooms", each List.Min({[RoomsOutOfOrder], [GuestsTurnedAway]}), Int64.Type),
+		    Sales = Table.AddColumn(Lost, "LostSales", each if [RoomsSold] = 0 then 0 else [LostRooms] * [RoomRevenue] / [RoomsSold], type number),
+		    Usual = Table.AddColumn(Sales, "ExpectedLoss", each [RoomsOutOfOrder] * [RoomRevenue] / [RoomsOwned], type number),
+		    Result = Table.AddColumn(Usual, "HighestLoss", each if [RoomsSold] = 0 then 0 else [RoomsOutOfOrder] * [RoomRevenue] / [RoomsSold], type number)
+		in
+		    Result
+	lineageTag: 8eeeb06a-24ec-5716-b0ac-b60ca5554390
+
+	annotation PBI_ResultType = Table
+
+expression CalendarRows =
+		let
+		    Raw = HotelFile("calendar.csv"),
+		    Blanks = Table.ReplaceValue(Raw, "", null, Replacer.ReplaceValue, {"Festival", "SchoolBreak", "LastYearNight"}),
+		    Result = Table.TransformColumnTypes(Blanks, {{"Date", type date}, {"SchoolGroup", type text}, {"Festival", type text}, {"Ramadan", type text}, {"SchoolBreak", type text}, {"LastYearNight", type date}, {"LastYearRule", type text}}, "en-US")
+		in
+		    Result
+	lineageTag: 7fe07f31-6cd5-5565-9746-ade2c4446d94
+
+	annotation PBI_ResultType = Table
+
+expression BlockRows =
+		let
+		    Raw = ListRows("RR_Blocks", {"Title", "Room", "Hotel", "BlockType", "Reason", "FromDate", "ReturnDate", "ReturnedAt"}),
+		    Named = Table.RenameColumns(Raw, {{"Title", "BlockID"}}),
+		    Today = AsOfDate,
+		    Dated = Table.TransformColumns(Named, {{"FromDate", each DateTime.Date(SiteTime(_)), type date}, {"ReturnDate", each DateTime.Date(SiteTime(_)), type date}, {"ReturnedAt", each SiteTime(_), type nullable datetime}}),
+		    Typed = Table.TransformColumnTypes(Dated, {{"BlockID", type text}, {"Room", type text}, {"Hotel", type text}, {"BlockType", type text}, {"Reason", type text}}, "en-US"),
+		    Open = Table.AddColumn(Typed, "IsOpen", each if [ReturnedAt] = null then "Yes" else "No", type text),
+		    Result = Table.AddColumn(Open, "ReturnState", each if [IsOpen] = "No" then "Back" else if [ReturnDate] < Today then "Late" else "On time", type text)
+		in
+		    Result
+	lineageTag: a12cf4fb-0c5d-581a-9ad8-facd503c9da1
+
+	annotation PBI_ResultType = Table
+

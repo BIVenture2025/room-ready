@@ -1,0 +1,340 @@
+/// One row per fault reported in the app.
+table Fault
+	lineageTag: b815b432-d713-5a80-a5b1-fa5001c251d0
+
+	column FaultID
+		isKey
+		dataType: string
+		lineageTag: e54f015a-7749-51ea-be69-04fc8659db4b
+		summarizeBy: none
+		sourceColumn: FaultID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Room
+		dataType: string
+		isHidden
+		lineageTag: 3b611673-e5f2-51aa-a969-1a0836cbdf3a
+		summarizeBy: none
+		sourceColumn: Room
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hotel
+		dataType: string
+		isHidden
+		lineageTag: 2d43d294-35ff-5afc-b9ae-280c9d1d949b
+		summarizeBy: none
+		sourceColumn: Hotel
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaultGroup
+		dataType: string
+		lineageTag: f056e0d6-e61c-5104-88a3-74e88ee05cfc
+		summarizeBy: none
+		sourceColumn: FaultGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaultItem
+		dataType: string
+		lineageTag: 5b351a98-9570-5297-8b6a-791dbfea5800
+		summarizeBy: none
+		sourceColumn: FaultItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: ede0da2f-6cac-5334-9ef0-6cb185f135d0
+		summarizeBy: none
+		sourceColumn: Priority
+		sortByColumn: PriorityOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorityOrder
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 48a638a9-2765-513c-8fb4-1674c4ee01d7
+		summarizeBy: none
+		sourceColumn: PriorityOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The priority and its target, from the settings list.
+	column PriorityTarget
+		dataType: string
+		lineageTag: 72fb107e-dfd8-57de-ab2b-9be0afd9b873
+		summarizeBy: none
+		sourceColumn: PriorityTarget
+		sortByColumn: PriorityOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaultStatus
+		dataType: string
+		lineageTag: 0fec922c-2dcd-5191-af73-d1472bae4d24
+		summarizeBy: none
+		sourceColumn: FaultStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedAt
+		dataType: dateTime
+		formatString: d mmm yyyy hh:nn
+		lineageTag: e5aca2fb-42de-53a4-ae94-d78455fd64c8
+		summarizeBy: none
+		sourceColumn: ReportedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedDate
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 3b10328b-a9e2-58e6-800e-7a6695185149
+		summarizeBy: none
+		sourceColumn: ReportedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcceptedAt
+		dataType: dateTime
+		formatString: d mmm yyyy hh:nn
+		lineageTag: fdf20105-8d8e-5e75-920a-a74940f4b44a
+		summarizeBy: none
+		sourceColumn: AcceptedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column FixedAt
+		dataType: dateTime
+		formatString: d mmm yyyy hh:nn
+		lineageTag: a4949ec7-b94e-5f72-824a-931a6948753a
+		summarizeBy: none
+		sourceColumn: FixedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReleasedAt
+		dataType: dateTime
+		formatString: d mmm yyyy hh:nn
+		lineageTag: 5e6e1a40-d9ce-5a3c-8886-dffdec6c9236
+		summarizeBy: none
+		sourceColumn: ReleasedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column SentBack
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 4a41343b-c09d-5aa6-8bc7-3e93cf84a134
+		summarizeBy: none
+		sourceColumn: SentBack
+
+		annotation SummarizationSetBy = Automatic
+
+	column WaitingParts
+		dataType: string
+		lineageTag: d48132dd-5ce4-583b-a04e-bdf813afd246
+		summarizeBy: none
+		sourceColumn: WaitingParts
+
+		annotation SummarizationSetBy = Automatic
+
+	column FixedHourNo
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: ee0ab54a-d640-5271-9b0a-5e5881fb0091
+		summarizeBy: none
+		sourceColumn: FixedHourNo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The hour in which the repair ended.
+	column FixedHour
+		dataType: string
+		lineageTag: 339bbf14-bd02-5647-9a7f-37fdfa9b718a
+		summarizeBy: none
+		sourceColumn: FixedHour
+		sortByColumn: FixedHourNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinutesToAccept
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: e439ae5f-f2a0-500e-91ce-6464d7f64709
+		summarizeBy: none
+		sourceColumn: MinutesToAccept
+
+		annotation SummarizationSetBy = Automatic
+
+	column HoursToAccept
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: cdc6cc9a-581e-5a03-a436-d391c4848432
+		summarizeBy: none
+		sourceColumn: HoursToAccept
+
+		annotation SummarizationSetBy = Automatic
+
+	column HoursToFix
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: df082076-97cc-5a96-848d-dbae5f292f79
+		summarizeBy: none
+		sourceColumn: HoursToFix
+
+		annotation SummarizationSetBy = Automatic
+
+	column HoursToInspect
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 15d9e153-ed47-55a8-ae43-d6fffb06af93
+		summarizeBy: none
+		sourceColumn: HoursToInspect
+
+		annotation SummarizationSetBy = Automatic
+
+	column HoursToReady
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: b0f7725d-4494-5c8f-8761-979d4afa413d
+		summarizeBy: none
+		sourceColumn: HoursToReady
+
+		annotation SummarizationSetBy = Automatic
+
+	column InspectedNextDay
+		dataType: string
+		isHidden
+		lineageTag: 7f2578f3-63d8-5383-a581-fd4baa7ee7b9
+		summarizeBy: none
+		sourceColumn: InspectedNextDay
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPlanned
+		dataType: string
+		lineageTag: 3de3a291-ed27-5539-9d9c-2486d92c333d
+		summarizeBy: none
+		sourceColumn: IsPlanned
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOpen
+		dataType: string
+		lineageTag: 7ecf379f-a1b3-54f6-8506-cd355d96f0a4
+		summarizeBy: none
+		sourceColumn: IsOpen
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Yes when released and not planned work: the faults behind every time figure.
+	column IsTimed
+		dataType: string
+		isHidden
+		lineageTag: 35a706c3-6776-50d5-9f10-14162237d311
+		summarizeBy: none
+		sourceColumn: IsTimed
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Yes or No for fixed faults that are not planned work, else blank.
+	column MetTarget
+		dataType: string
+		lineageTag: 1837ed32-a353-57cb-96f1-38f0d25f52fa
+		summarizeBy: none
+		sourceColumn: MetTarget
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsRepeat
+		dataType: string
+		lineageTag: 73116975-4d45-5fe9-a684-9ed838848295
+		summarizeBy: none
+		sourceColumn: IsRepeat
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsJudged
+		dataType: string
+		isHidden
+		lineageTag: 53d8c7f6-5b61-5e0d-ab11-9bebb29eb55c
+		summarizeBy: none
+		sourceColumn: IsJudged
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsFirstTimeFix
+		dataType: string
+		lineageTag: 818b5547-fd32-534a-9070-34e8166f6576
+		summarizeBy: none
+		sourceColumn: IsFirstTimeFix
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fault = m
+		mode: import
+		source =
+				let
+				    Raw = ListRows("RR_Faults", {"Title", "Room", "Hotel", "FaultGroup", "FaultItem", "Priority", "FaultStatus", "ReportedAt", "AcceptedAt", "FixedAt", "ReleasedAt", "SentBack", "WaitingParts"}),
+				    Limit = Limits,
+				    Today = AsOfDate,
+				    Window = #duration(Limit[RepeatDays], 0, 0, 0),
+				    Stamp = type nullable datetime,
+				    Named = Table.RenameColumns(Raw, {{"Title", "FaultID"}}),
+				    Timed = Table.TransformColumns(Named, {{"ReportedAt", SiteTime, Stamp}, {"AcceptedAt", SiteTime, Stamp}, {"FixedAt", SiteTime, Stamp}, {"ReleasedAt", SiteTime, Stamp}}),
+				    Typed = Table.Buffer(Table.TransformColumnTypes(Timed, {{"FaultID", type text}, {"Room", type text}, {"Hotel", type text}, {"FaultGroup", type text}, {"FaultItem", type text}, {"Priority", type text}, {"FaultStatus", type text}, {"SentBack", Int64.Type}, {"WaitingParts", type text}}, "en-US")),
+				    Minutes = (Start, End) => if Start = null or End = null then null else Duration.TotalMinutes(End - Start),
+				    Hours = (Start, End) => if Start = null or End = null then null else Duration.TotalHours(End - Start),
+				    YesNo = (Test) => if Test then "Yes" else "No",
+				    Judge = (Group as table) as table => let
+				        Rows = Table.Buffer(Group),
+				        Released = List.Buffer(List.RemoveNulls(Rows[ReleasedAt])),
+				        Reported = List.Buffer(Rows[ReportedAt]),
+				        Repeat = Table.AddColumn(Rows, "IsRepeat", (Fault) => YesNo(List.MatchesAny(Released, (Earlier) => Fault[ReportedAt] > Earlier and Fault[ReportedAt] - Earlier <= Window)), type text)
+				        in Table.AddColumn(Repeat, "CameBack", (Fault) => Fault[ReleasedAt] <> null and List.MatchesAny(Reported, (Later) => Later > Fault[ReleasedAt] and Later - Fault[ReleasedAt] <= Window), type logical),
+				    NotPlanned = Table.SelectRows(Typed, each [Priority] <> "Planned"),
+				    Grouped = Table.Group(Table.SelectColumns(NotPlanned, {"FaultID", "Room", "FaultGroup", "ReportedAt", "ReleasedAt"}), {"Room", "FaultGroup"}, {{"Rows", Judge, type table}}),
+				    Flags = Table.Buffer(Table.SelectColumns(Table.Combine(Grouped[Rows]), {"FaultID", "IsRepeat", "CameBack"})),
+				    Joined = Table.ExpandTableColumn(Table.NestedJoin(Typed, {"FaultID"}, Flags, {"FaultID"}, "F", JoinKind.LeftOuter), "F", {"IsRepeat", "CameBack"}),
+				    Repeat = Table.ReplaceValue(Joined, null, "No", Replacer.ReplaceValue, {"IsRepeat"}),
+				    Planned = Table.AddColumn(Repeat, "IsPlanned", each YesNo([Priority] = "Planned"), type text),
+				    Open = Table.AddColumn(Planned, "IsOpen", each YesNo([ReleasedAt] = null), type text),
+				    IsTimed = Table.AddColumn(Open, "IsTimed", each YesNo([ReleasedAt] <> null and [Priority] <> "Planned"), type text),
+				    Day = Table.AddColumn(IsTimed, "ReportedDate", each DateTime.Date([ReportedAt]), type date),
+				    AcceptMin = Table.AddColumn(Day, "MinutesToAccept", each Minutes([ReportedAt], [AcceptedAt]), type number),
+				    AcceptHours = Table.AddColumn(AcceptMin, "HoursToAccept", each Hours([ReportedAt], [AcceptedAt]), type number),
+				    FixHours = Table.AddColumn(AcceptHours, "HoursToFix", each Hours([AcceptedAt], [FixedAt]), type number),
+				    InspectHours = Table.AddColumn(FixHours, "HoursToInspect", each Hours([FixedAt], [ReleasedAt]), type number),
+				    ReadyHours = Table.AddColumn(InspectHours, "HoursToReady", each Hours([ReportedAt], [ReleasedAt]), type number),
+				    NextDay = Table.AddColumn(ReadyHours, "InspectedNextDay", each if [FixedAt] = null or [ReleasedAt] = null then null else YesNo(DateTime.Date([ReleasedAt]) > DateTime.Date([FixedAt])), type text),
+				    HourNo = Table.AddColumn(NextDay, "FixedHourNo", each if [FixedAt] = null then null else Time.Hour(DateTime.Time([FixedAt])), Int64.Type),
+				    HourText = Table.AddColumn(HourNo, "FixedHour", each if [FixedHourNo] = null then null else Text.From([FixedHourNo]) & ":00", type text),
+				    Target = Table.AddColumn(HourText, "MetTarget", each if [FixedAt] = null or [Priority] = "Planned" then null
+				        else if [Priority] = "Urgent" then YesNo([MinutesToAccept] <> null and [MinutesToAccept] <= Limit[UrgentAcceptMinutes] and Minutes([ReportedAt], [FixedAt]) <= Limit[UrgentFixMinutes])
+				        else if [Priority] = "Tonight" then YesNo(DateTime.Date([FixedAt]) <= Date.AddDays(DateTime.Date([ReportedAt]), if Time.Hour(DateTime.Time([ReportedAt])) >= Limit[TonightCutoffHour] then 1 else 0))
+				        else YesNo(Hours([ReportedAt], [FixedAt]) <= Limit[MinorFixHours]), type text),
+				    Judged = Table.AddColumn(Target, "IsJudged", each YesNo([IsTimed] = "Yes" and Date.AddDays(DateTime.Date([ReleasedAt]), Limit[RepeatDays]) <= Today), type text),
+				    FirstTime = Table.AddColumn(Judged, "IsFirstTimeFix", each if [IsJudged] = "No" then null else YesNo(([SentBack] = null or [SentBack] = 0) and [CameBack] <> true), type text),
+				    Ranked = Table.AddColumn(FirstTime, "PriorityOrder", each List.PositionOf({"Urgent", "Tonight", "Minor", "Planned"}, [Priority]) + 1, Int64.Type),
+				    TargetText = [Urgent = "Urgent: accept in " & Text.From(Limit[UrgentAcceptMinutes]) & " min, fix in " & Text.From(Limit[UrgentFixMinutes] / 60) & " h", Tonight = "Tonight: fix the same day", Minor = "Minor: fix in " & Text.From(Limit[MinorFixHours] / 24) & " days", Planned = "Planned: by the return date"],
+				    Labelled = Table.AddColumn(Ranked, "PriorityTarget", each Record.FieldOrDefault(TargetText, [Priority], [Priority]), type text),
+				    Result = Table.RemoveColumns(Labelled, {"CameBack"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

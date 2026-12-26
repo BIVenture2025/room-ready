@@ -1,0 +1,22 @@
+{
+ "about": "SharePoint lists. One file for the provisioning script, the app, the flows and the model. DateOnly values are written at 12:00 site time. Text holds 255 characters at most; longer text is a Note.",
+ "lists": {
+  "RR_Hotels":   {"title": "Hotel", "source": "hotels.csv", "columns": {"HotelName": "Text", "State": "Text", "Rooms": "Number", "SchoolGroup": "Text", "TechnicianMail": "Text", "ManagerMail": "Text"}, "index": []},
+  "RR_Rooms":    {"title": "Room", "source": "rooms.csv", "columns": {"Hotel": "Text", "Floor": "Number", "RoomType": "Text", "RenovatedYear": "Number"}, "index": ["Hotel", "Floor"]},
+  "RR_Faults":   {"title": "FaultID", "source": "faults.csv", "columns": {"Room": "Text", "Hotel": "Text", "FaultGroup": "Text", "FaultItem": "Text", "Priority": "Text", "FaultStatus": "Text", "ReportedAt": "DateTime", "AcceptedAt": "DateTime", "FixedAt": "DateTime", "ReleasedAt": "DateTime", "SentBack": "Number", "WaitingParts": "Text", "ReportedBy": "Text", "Technician": "Text", "ReleasedBy": "Text", "SendBackNote": "Note"}, "rename": {"Status": "FaultStatus"}, "index": ["Hotel", "Room", "FaultStatus", "ReportedAt"]},
+  "RR_Blocks":   {"title": "BlockID", "source": "blocks.csv", "columns": {"Room": "Text", "Hotel": "Text", "BlockType": "Text", "Reason": "Text", "FaultID": "Text", "FromDate": "DateOnly", "ReturnDate": "DateOnly", "ReturnedAt": "DateTime", "SetBy": "Text", "IsOpen": "Text", "LateReason": "Note", "Review": "Text", "ReviewReason": "Note"}, "index": ["Hotel", "Room", "IsOpen", "ReturnDate"]},
+  "RR_Staff":    {"title": "StaffName", "source": "staff", "columns": {"Hotel": "Text", "StaffRole": "Text", "Email": "Text", "Tester": "Text"}, "index": ["Email"]},
+  "RR_Settings": {"title": "Key", "source": "settings", "columns": {"SettingValue": "Number", "Unit": "Text", "Meaning": "Note"}, "index": []},
+  "RR_StatusLog": {"title": "LogType", "source": null, "columns": {"RefID": "Text", "Hotel": "Text", "Room": "Text", "Detail": "Note", "LoggedAt": "DateTime"}, "index": ["RefID"]}
+ },
+ "library": {"name": "Hotel System", "files": ["room_nights.csv", "on_the_books.csv", "calendar.csv"]},
+ "settings": [
+  ["UrgentAcceptMinutes", 15, "minutes", "An urgent fault is accepted within this time."],
+  ["UrgentFixMinutes", 120, "minutes", "An urgent fault is fixed within this time, counted from the report."],
+  ["MinorFixHours", 72, "hours", "A minor fault is fixed within this time."],
+  ["TonightCutoffHour", 22, "hour of the day", "A Tonight fault reported from this hour is due the next day."],
+  ["RepeatDays", 30, "days", "The same fault group in the same room within this time after release is a repeat."],
+  ["QuietPoints", 10, "points", "A night is quiet when expected occupancy is at least this far under the hotel's own 12-month average."],
+  ["EscalateMinutes", 10, "minutes", "The duty manager is told when an urgent fault is not accepted in this time."]
+ ]
+}

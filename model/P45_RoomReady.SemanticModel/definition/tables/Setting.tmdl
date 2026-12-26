@@ -1,0 +1,50 @@
+/// One row per limit, from the settings list the app also reads.
+table Setting
+	lineageTag: 9cfc4086-a7f5-58be-909c-120f8afc90be
+
+	column Key
+		isKey
+		dataType: string
+		lineageTag: 723d1702-01e1-5e28-b5ff-3be49f9932e6
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column SettingValue
+		dataType: double
+		formatString: #,0
+		lineageTag: a90da2a1-0007-585c-b3d5-58736e6485ec
+		summarizeBy: none
+		sourceColumn: SettingValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 0ed8b1f5-ae79-5fc3-883f-2ed796a2ffa9
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meaning
+		dataType: string
+		lineageTag: 17680fdf-5f4e-57e2-ba84-c7d8b7d078d9
+		summarizeBy: none
+		sourceColumn: Meaning
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Setting = m
+		mode: import
+		source =
+				let
+				    Raw = ListRows("RR_Settings", {"Title", "SettingValue", "Unit", "Meaning"}),
+				    Named = Table.RenameColumns(Raw, {{"Title", "Key"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Key", type text}, {"SettingValue", type number}, {"Unit", type text}, {"Meaning", type text}}, "en-US")
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

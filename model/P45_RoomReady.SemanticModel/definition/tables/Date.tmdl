@@ -1,0 +1,129 @@
+/// One row per day. Holidays and school breaks come from the hotel system calendar.
+table Date
+	lineageTag: 00472e15-d06d-54e4-8aa6-33ebbe7ffb71
+	dataCategory: Time
+
+	column Date
+		isKey
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: d1ed0e98-da32-5803-bcde-10cac0d00e0c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: fbe56505-2ec1-5bce-87ab-2e863549903e
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c3cb289-4608-535d-b001-4eafa15cdc52
+		summarizeBy: none
+		sourceColumn: Month No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 64101d09-3db0-520a-973e-e88aaea0ad69
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Of Year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f19a46a-7d9f-5e57-b557-e2846d9c5747
+		summarizeBy: none
+		sourceColumn: Month Of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 82b2922e-9217-5272-8397-a45122839011
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Of Year'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Festival
+		dataType: string
+		lineageTag: 93d578a0-666a-5059-afed-5677935498a8
+		summarizeBy: none
+		sourceColumn: Festival
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ramadan
+		dataType: string
+		lineageTag: 19b4033d-be40-5366-964a-30e0aeff3863
+		summarizeBy: none
+		sourceColumn: Ramadan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'School Break A'
+		dataType: string
+		lineageTag: 5da1ea15-8946-5617-8cc5-2795ae280b13
+		summarizeBy: none
+		sourceColumn: School Break A
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'School Break B'
+		dataType: string
+		lineageTag: 4a9c78ee-a62b-5321-87d6-b2f2997b082b
+		summarizeBy: none
+		sourceColumn: School Break B
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Yes for the year of the last closed night.
+	column 'Is This Year'
+		dataType: string
+		isHidden
+		lineageTag: 757c15d4-2a08-5b8f-908a-f259940f4162
+		summarizeBy: none
+		sourceColumn: Is This Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    FirstDay = #date(2025, 1, 1),
+				    LastDay = #date(2027, 12, 31),
+				    Days = List.Dates(FirstDay, Duration.Days(LastDay - FirstDay) + 1, #duration(1, 0, 0, 0)),
+				    Base = Table.FromColumns({Days}, type table [Date = date]),
+				    ThisYear = Date.Year(Date.AddDays(AsOfDate, -1)),
+				    AddYear = Table.AddColumn(Base, "Year", each Date.Year([Date]), Int64.Type),
+				    AddMonthNo = Table.AddColumn(AddYear, "Month No", each [Year] * 100 + Date.Month([Date]), Int64.Type),
+				    AddMonth = Table.AddColumn(AddMonthNo, "Month", each Date.ToText([Date], [Format="MMM yy", Culture="en-US"]), type text),
+				    AddMonthOfYear = Table.AddColumn(AddMonth, "Month Of Year", each Date.Month([Date]), Int64.Type),
+				    AddMonthName = Table.AddColumn(AddMonthOfYear, "Month Name", each Date.ToText([Date], [Format="MMM", Culture="en-US"]), type text),
+				    GroupA = Table.SelectRows(CalendarRows, each [SchoolGroup] = "A"),
+				    GroupB = Table.SelectRows(CalendarRows, each [SchoolGroup] = "B"),
+				    JoinA = Table.ExpandTableColumn(Table.NestedJoin(AddMonthName, {"Date"}, GroupA, {"Date"}, "A", JoinKind.LeftOuter), "A", {"Festival", "Ramadan", "SchoolBreak"}, {"Festival", "Ramadan", "School Break A"}),
+				    JoinB = Table.ExpandTableColumn(Table.NestedJoin(JoinA, {"Date"}, GroupB, {"Date"}, "B", JoinKind.LeftOuter), "B", {"SchoolBreak"}, {"School Break B"}),
+				    Flag = Table.AddColumn(JoinB, "Is This Year", each if [Year] = ThisYear then "Yes" else "No", type text),
+				    Result = Table.TransformColumnTypes(Flag, {{"Festival", type text}, {"Ramadan", type text}, {"School Break A", type text}, {"School Break B", type text}}, "en-US")
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

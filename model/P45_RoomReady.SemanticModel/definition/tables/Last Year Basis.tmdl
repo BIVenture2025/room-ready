@@ -1,0 +1,45 @@
+/// The three ways to choose last year's night.
+table 'Last Year Basis'
+	lineageTag: 68eb595b-4eb5-54a8-bdb8-db01d9cde6c8
+
+	column Basis
+		isKey
+		dataType: string
+		lineageTag: 9c956daa-cff6-5856-8f8f-cd317ebf2f7b
+		summarizeBy: none
+		sourceColumn: Basis
+		sortByColumn: BasisOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column BasisOrder
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 298d6ab8-44e9-5a5d-9794-4ab327eee8f1
+		summarizeBy: none
+		sourceColumn: BasisOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	/// How a title names the basis.
+	column BasisText
+		dataType: string
+		isHidden
+		lineageTag: 3940b8da-7551-5c1b-9d23-c2b19d40f3d4
+		summarizeBy: none
+		sourceColumn: BasisText
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Year Basis' = m
+		mode: import
+		source =
+				let
+				    Raw = #table({"Basis", "BasisOrder", "BasisText"}, {{"Same event", 1, "once holidays are lined up"}, {"Same weekday", 2, "against the same weekday"}, {"Same date", 3, "against the same date"}}),
+				    Result = Table.TransformColumnTypes(Raw, {{"Basis", type text}, {"BasisOrder", Int64.Type}, {"BasisText", type text}})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,123 @@
+/// One row per hotel and closed night. Lost sales are worked out per row, so every total adds up.
+table 'Room Night'
+	lineageTag: 211e2a24-84a3-544d-a733-d3a73260f20a
+
+	column Hotel
+		dataType: string
+		isHidden
+		lineageTag: 5f3219d0-6dd6-59ea-862b-49faf08bbe2f
+		summarizeBy: none
+		sourceColumn: Hotel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StayDate
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: fe74874a-455a-50be-9987-7d6fd9a6ebe1
+		summarizeBy: none
+		sourceColumn: StayDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsOwned
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 84fd7f92-3ff1-5669-9f12-0f8464a3ee42
+		summarizeBy: none
+		sourceColumn: RoomsOwned
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsOutOfOrder
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: d827ca85-dd8c-53d9-8ab2-e00707aaf919
+		summarizeBy: none
+		sourceColumn: RoomsOutOfOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomsSold
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 8c34ef68-b835-5f1e-9ee0-4f4e81475c3f
+		summarizeBy: none
+		sourceColumn: RoomsSold
+
+		annotation SummarizationSetBy = Automatic
+
+	column GuestsTurnedAway
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: f9e8903b-f6ed-5c46-9d6b-84a95716dc19
+		summarizeBy: none
+		sourceColumn: GuestsTurnedAway
+
+		annotation SummarizationSetBy = Automatic
+
+	column LostRooms
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 0cfe4f3d-8f62-5be5-8b2b-57d19efce461
+		summarizeBy: none
+		sourceColumn: LostRooms
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomRevenue
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 9a322436-aa20-5462-84e8-a082124fd461
+		summarizeBy: none
+		sourceColumn: RoomRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column LostSales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 3df5ed13-dea4-5be2-8298-cfdc93f189e4
+		summarizeBy: none
+		sourceColumn: LostSales
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedLoss
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: a9e6eaba-2f5a-5217-bd3e-3f41dd5184fd
+		summarizeBy: none
+		sourceColumn: ExpectedLoss
+
+		annotation SummarizationSetBy = Automatic
+
+	column HighestLoss
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 8569ca20-f2d1-579f-ad9a-3c1624c3970b
+		summarizeBy: none
+		sourceColumn: HighestLoss
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Room Night' = m
+		mode: import
+		source =
+				let
+				    Result = NightRows
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

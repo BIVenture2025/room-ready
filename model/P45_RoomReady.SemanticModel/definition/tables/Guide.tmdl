@@ -1,0 +1,66 @@
+/// What every figure means. Limits come from the settings list.
+table Guide
+	lineageTag: 28b62d60-3e05-5c29-8ab2-e69c936c0d93
+
+	column Section
+		dataType: string
+		lineageTag: 33ac4d36-37b8-5b68-a686-90dad7621bfe
+		summarizeBy: none
+		sourceColumn: Section
+
+		annotation SummarizationSetBy = Automatic
+
+	column GuideOrder
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: ed352a9e-2aef-5605-bff8-e75cfe01423f
+		summarizeBy: none
+		sourceColumn: GuideOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Term
+		dataType: string
+		lineageTag: ab1ea948-2db4-581a-8804-cdfc6fd61268
+		summarizeBy: none
+		sourceColumn: Term
+		sortByColumn: GuideOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meaning
+		dataType: string
+		lineageTag: 5ab9314c-e87e-5693-92e5-39ad36afd142
+		summarizeBy: none
+		sourceColumn: Meaning
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Guide = m
+		mode: import
+		source =
+				let
+				    Limit = Limits,
+				    Raw = #table({"Section", "GuideOrder", "Term", "Meaning"}, {
+				        {"Rooms, money and time", 1, "Out of order", "The room cannot be sold. A manager sets it, with a reason and a return date."},
+				        {"Rooms, money and time", 2, "Out of service", "A small problem. The room stays in the count and can be sold if needed."},
+				        {"Rooms, money and time", 3, "Occupancy and revenue per room", "Rooms sold, or room revenue, divided by every room we own. Coming nights use the rooms we can sell."},
+				        {"Rooms, money and time", 4, "Lost sales", "Blocked rooms or guests turned away, whichever is smaller, times that night's average rate."},
+				        {"Rooms, money and time", 5, "Usual estimate", "Every blocked room night times that night's revenue per room owned."},
+				        {"Rooms, money and time", 6, "Most it could be", "Every blocked room night times that night's average rate."},
+				        {"Rooms, money and time", 7, "Report to ready", "From the report to the supervisor's release. The middle value, so one long repair does not distort it."},
+				        {"Rooms, money and time", 8, "Target", "Ours, not a standard. Urgent: accept in " & Text.From(Limit[UrgentAcceptMinutes]) & " minutes, fix in " & Text.From(Limit[UrgentFixMinutes] / 60) & " hours. Tonight: same day, or the next day if reported from " & Text.From(Limit[TonightCutoffHour]) & ":00. Minor: " & Text.From(Limit[MinorFixHours] / 24) & " days."},
+				        {"Repeats, last year and coming nights", 9, "Fixed first time", "Released, never sent back, and no new fault of the same group in that room for " & Text.From(Limit[RepeatDays]) & " days. A repeat can itself be fixed first time."},
+				        {"Repeats, last year and coming nights", 10, "Repeat fault", "Same room and same group, not always the same item, within " & Text.From(Limit[RepeatDays]) & " days of release. Planned work is left out."},
+				        {"Repeats, last year and coming nights", 11, "Same event", "A holiday night is compared with the same day of that holiday last year. Ramadan and school breaks match by week, other nights by weekday. Nights with no match are left out."},
+				        {"Repeats, last year and coming nights", 12, "Same weekday, same date", "Same weekday is 364 days back, same date is the calendar date. Holidays are not lined up."},
+				        {"Repeats, last year and coming nights", 13, "Expected occupancy", "Bookings held now plus the bookings that came after this point last year, up to the rooms we can sell."},
+				        {"Repeats, last year and coming nights", 14, "Quiet night", "Expected occupancy at least " & Text.From(Limit[QuietPoints]) & " points under that hotel's own 12-month average, both on rooms we can sell."},
+				        {"Repeats, last year and coming nights", 15, "Data", "Synthetic. Rooms, faults and blocks come from SharePoint lists; nights, bookings and holidays from hotel system files."}}),
+				    Result = Table.TransformColumnTypes(Raw, {{"Section", type text}, {"GuideOrder", Int64.Type}, {"Term", type text}, {"Meaning", type text}})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

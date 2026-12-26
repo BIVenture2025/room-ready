@@ -1,0 +1,78 @@
+/// A limit from the settings list. @param keyName the key of the setting.
+function 'Local.Setting' =
+		( keyName : STRING ) =>
+			LOOKUPVALUE ( Setting[SettingValue], Setting[Key], keyName )
+	lineageTag: 00795b2a-a701-5062-b3ec-dd5e849efd4f
+
+/// The hotels in the selection, as text for a subtitle.
+function 'Local.HotelScope' =
+		( ) =>
+			IF (
+			    ISFILTERED ( Hotel[HotelName] ),
+			    CONCATENATEX ( VALUES ( Hotel[HotelName] ), Hotel[HotelName], ", ", Hotel[HotelName] ),
+			    "All hotels"
+			)
+	lineageTag: e5ed7360-5a5c-5354-b790-1460ff87bbca
+
+/// An amount in ringgit as text, no decimals. @param amount the amount.
+function 'Local.Money' =
+		( amount : NUMERIC ) =>
+			FORMAT ( amount, "\R\M#,0" )
+	lineageTag: 9e3cdfe3-3261-55ed-a016-3730999af1f1
+
+/// A count with its noun, for example 1 night or 47 nights. @param amount the count. @param oneText words for one. @param manyText words for none or many.
+function 'Local.Counted' =
+		( amount : NUMERIC, oneText : STRING, manyText : STRING ) =>
+			FORMAT ( COALESCE ( amount, 0 ), "#,0" ) & " " & IF ( amount = 1, oneText, manyText )
+	lineageTag: ee56c6ae-fad9-524b-8455-a6f463e95db3
+
+/// A date as text, for example 5 Mar 2026. @param dayValue the date.
+function 'Local.DayText' =
+		( dayValue : DATETIME ) =>
+			FORMAT ( dayValue, "d mmm yyyy" )
+	lineageTag: 241e0cec-70ff-509f-a58f-00e32aa5219f
+
+/// A change as words, for example up 4%. @param change the change as a share. @param pattern the number format.
+function 'Local.UpDown' =
+		( change : NUMERIC, pattern : STRING ) =>
+			IF ( change < 0, "down ", "up " ) & FORMAT ( ABS ( change ), pattern )
+	lineageTag: 68ae5205-2128-5f0a-8c75-55c8d312abc3
+
+/// The middle value of a time column over released faults, planned work left out. @param timeColumn a time column of Fault.
+function 'Local.Middle' =
+		( timeColumn : COLUMNREF ) =>
+			CALCULATE ( MEDIAN ( timeColumn ), Fault[IsTimed] = "Yes" )
+	lineageTag: d20fcd30-4206-540d-a130-c1cd0cfea527
+
+/// A measure for urgent faults. @param amount the measure.
+function 'Local.UrgentOnly' =
+		( amount : SCALAR EXPR ) =>
+			CALCULATE ( amount, Fault[Priority] = "Urgent" )
+	lineageTag: d0badc27-6ad0-52c5-9926-059cacf9f2d8
+
+/// A measure for the year of the last closed night, whatever year is selected. @param amount the measure.
+function 'Local.ThisYear' =
+		( amount : SCALAR EXPR ) =>
+			CALCULATE ( amount, REMOVEFILTERS ( 'Date' ), 'Date'[Is This Year] = "Yes" )
+	lineageTag: 6ef5a18b-0cff-587f-a60b-7300a2f90923
+
+/// A measure on the chosen last-year basis; Same event when none is chosen. @param amount the measure.
+function 'Local.OnBasis' =
+		( amount : SCALAR EXPR ) =>
+			VAR ChosenBasis = SELECTEDVALUE ( 'Last Year Basis'[Basis], "Same event" )
+			VAR Result = CALCULATE ( amount, 'Last Year Basis'[Basis] = ChosenBasis )
+			RETURN Result
+	lineageTag: e066b590-8c3d-5e46-9c58-5770fc48aa3e
+
+/// The change in revenue per room on one named basis. @param basisName Same event, Same weekday or Same date.
+function 'Local.ChangeOn' =
+		( basisName : STRING ) =>
+			CALCULATE ( [RevPAR Change], 'Last Year Basis'[Basis] = basisName )
+	lineageTag: 6e6215a1-d449-5fe2-82c3-95ebc0a0d88e
+
+/// The bar colour: dark for the bar the title speaks about, light for the others. @param isMain true for the main bar.
+function 'Local.Highlight' =
+		( isMain : BOOLEAN ) =>
+			IF ( isMain, "#0047A0", "#6B93C8" )
+	lineageTag: 777fdc7f-e427-5a04-bcc2-0a39eaae9252
+

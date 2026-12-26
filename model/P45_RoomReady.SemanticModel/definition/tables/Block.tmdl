@@ -1,0 +1,101 @@
+/// One row per block: a room taken off sale, or marked with a small problem.
+table Block
+	lineageTag: b46a3c6e-7157-57ca-9d35-d4300baea073
+
+	column BlockID
+		isKey
+		dataType: string
+		lineageTag: 3398f095-636c-5b91-a0a2-597607814f70
+		summarizeBy: none
+		sourceColumn: BlockID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Room
+		dataType: string
+		isHidden
+		lineageTag: dfe7bbbb-0499-5c77-af18-13d3f2230033
+		summarizeBy: none
+		sourceColumn: Room
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hotel
+		dataType: string
+		isHidden
+		lineageTag: 6ad62d55-bec2-5f8a-855f-28f59a5d811d
+		summarizeBy: none
+		sourceColumn: Hotel
+
+		annotation SummarizationSetBy = Automatic
+
+	column BlockType
+		dataType: string
+		lineageTag: f01599cb-2a7f-5d42-afa3-caf57b1961d4
+		summarizeBy: none
+		sourceColumn: BlockType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: 351e2ada-04b6-5edd-aa7e-6524bcd928e8
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column FromDate
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: a276bea5-cb1e-5efe-b540-cc332db96d56
+		summarizeBy: none
+		sourceColumn: FromDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: c51abc4e-b546-5a28-9b47-1fb2c5dd3101
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnedAt
+		dataType: dateTime
+		formatString: d mmm yyyy hh:nn
+		lineageTag: 85b3c922-45b5-56db-b270-a00e1e738b04
+		summarizeBy: none
+		sourceColumn: ReturnedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOpen
+		dataType: string
+		lineageTag: d45848e4-380a-5f41-ab00-c39bb685e052
+		summarizeBy: none
+		sourceColumn: IsOpen
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Late when the return date is before today, On time, or Back.
+	column ReturnState
+		dataType: string
+		lineageTag: e708c6e5-d042-539c-b98c-afd2b64b812b
+		summarizeBy: none
+		sourceColumn: ReturnState
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Block = m
+		mode: import
+		source =
+				let
+				    Result = BlockRows
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,63 @@
+/// One row per room.
+table Room
+	lineageTag: 6d92ac83-4b1b-541d-9394-cd811024725d
+
+	column Room
+		isKey
+		dataType: string
+		lineageTag: f1017202-b997-5e8a-b068-dc0602805ef4
+		summarizeBy: none
+		sourceColumn: Room
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The hotel the room belongs to.
+	column RoomHotel
+		dataType: string
+		lineageTag: f9a684e8-7522-5124-8340-0786d8d77528
+		summarizeBy: none
+		sourceColumn: RoomHotel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Floor
+		dataType: int64
+		formatString: 0
+		lineageTag: 441b5de0-ee67-5e99-900d-e46cdb10895f
+		summarizeBy: none
+		sourceColumn: Floor
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoomType
+		dataType: string
+		lineageTag: 28ddc9f6-8291-541b-84bb-8bd10cee8112
+		summarizeBy: none
+		sourceColumn: RoomType
+
+		annotation SummarizationSetBy = Automatic
+
+	column RenovatedYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 3275bfab-6d33-5bd4-a87f-c34baad4d105
+		summarizeBy: none
+		sourceColumn: RenovatedYear
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Room = m
+		mode: import
+		source =
+				let
+				    Raw = ListRows("RR_Rooms", {"Title", "Hotel", "Floor", "RoomType", "RenovatedYear"}),
+				    Named = Table.RenameColumns(Raw, {{"Title", "Room"}, {"Hotel", "HotelCode"}}),
+				    Joined = Table.NestedJoin(Named, {"HotelCode"}, HotelRows, {"Hotel"}, "H", JoinKind.LeftOuter),
+				    WithName = Table.ExpandTableColumn(Joined, "H", {"HotelName"}, {"RoomHotel"}),
+				    Kept = Table.SelectColumns(WithName, {"Room", "RoomHotel", "Floor", "RoomType", "RenovatedYear"}),
+				    Result = Table.TransformColumnTypes(Kept, {{"Room", type text}, {"RoomHotel", type text}, {"Floor", Int64.Type}, {"RoomType", type text}, {"RenovatedYear", Int64.Type}}, "en-US")
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

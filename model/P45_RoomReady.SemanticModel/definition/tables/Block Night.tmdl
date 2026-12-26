@@ -1,0 +1,99 @@
+/// One row per out-of-order room and night, with an equal share of that night's lost sales.
+table 'Block Night'
+	lineageTag: 5c578711-28a5-5c8c-bbbb-598b577088a1
+
+	column Hotel
+		dataType: string
+		isHidden
+		lineageTag: 8b74ef41-e0d1-52a1-9b01-b85ae3c78115
+		summarizeBy: none
+		sourceColumn: Hotel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StayDate
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 51288aa0-8a31-5a1a-a5b7-03f9855c37e8
+		summarizeBy: none
+		sourceColumn: StayDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Room
+		dataType: string
+		lineageTag: 17f2a178-394e-5880-86c5-0fc91006a87d
+		summarizeBy: none
+		sourceColumn: Room
+
+		annotation SummarizationSetBy = Automatic
+
+	column BlockID
+		dataType: string
+		lineageTag: 4b7100cf-6725-5c16-8876-eac4fdda934f
+		summarizeBy: none
+		sourceColumn: BlockID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: e002dd2a-b818-5c66-97ef-20745024a3f4
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkType
+		dataType: string
+		lineageTag: 35b6cd42-9955-5c2e-8659-33bc472c59d0
+		summarizeBy: none
+		sourceColumn: WorkType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PastReturnDate
+		dataType: string
+		lineageTag: 0f067588-1c22-5950-8a09-a48ead269bd5
+		summarizeBy: none
+		sourceColumn: PastReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column LostSales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 68ce50e5-ecee-5dd3-99f3-1c66e076e0f6
+		summarizeBy: none
+		sourceColumn: LostSales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Block Night' = m
+		mode: import
+		source =
+				let
+				    PlannedReasons = {"Bathroom renewal", "Carpet and paint", "Air conditioning renewal"},
+				    Today = AsOfDate,
+				    OutOfOrder = Table.SelectRows(BlockRows, each [BlockType] = "Out of order"),
+				    Nights = Table.AddColumn(OutOfOrder, "StayDate", (Block) => let
+				        Back = if Block[ReturnedAt] = null then Today else DateTime.Date(Block[ReturnedAt]),
+				        Until = List.Min({Back, Today})
+				        in List.Dates(Block[FromDate], List.Max({0, Duration.Days(Until - Block[FromDate])}), #duration(1, 0, 0, 0)), type {date}),
+				    PerNight = Table.SelectRows(Table.ExpandListColumn(Nights, "StayDate"), each [StayDate] <> null),
+				    Typed = Table.TransformColumnTypes(PerNight, {{"StayDate", type date}}),
+				    LowestFirst = Table.Buffer(Table.Sort(Typed, {{"BlockID", Order.Ascending}})),
+				    OneBlock = Table.Distinct(LowestFirst, {"Room", "StayDate"}),
+				    Joined = Table.NestedJoin(OneBlock, {"Hotel", "StayDate"}, NightRows, {"Hotel", "StayDate"}, "N", JoinKind.LeftOuter),
+				    Night = Table.ExpandTableColumn(Joined, "N", {"LostSales", "RoomsOutOfOrder"}, {"NightSales", "NightBlocked"}),
+				    Share = Table.AddColumn(Night, "LostSales", each if [NightBlocked] = null or [NightBlocked] = 0 then 0 else [NightSales] / [NightBlocked], type number),
+				    Work = Table.AddColumn(Share, "WorkType", each if List.Contains(PlannedReasons, [Reason]) then "Planned work" else "Breakdown", type text),
+				    Late = Table.AddColumn(Work, "PastReturnDate", each if [StayDate] >= [ReturnDate] then "Yes" else "No", type text),
+				    Result = Table.SelectColumns(Late, {"Hotel", "StayDate", "Room", "BlockID", "Reason", "WorkType", "PastReturnDate", "LostSales"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,91 @@
+Key,English,Malay
+nav_rooms,Rooms,Bilik
+nav_jobs,My jobs,Kerja saya
+nav_inspect,Inspect,Periksa
+nav_blocked,Blocked,Ditutup
+room,Room,Bilik
+floor,Floor,Tingkat
+all_floors,All floors,Semua tingkat
+faults,Faults,Kerosakan
+find_room,Find a room,Cari bilik
+no_open,No open fault,Tiada kerosakan
+ready,Ready,Sedia
+fault_open,Fault open,Ada kerosakan
+back_on,back,siap
+open_fault,Open fault,Kerosakan semasa
+fixed_insp,"Fixed, to inspect","Siap dibaiki, perlu diperiksa"
+reported,Reported,Dilaporkan
+accepted,Accepted,Diterima
+at,at,pada
+earlier,Earlier faults in this room,Kerosakan terdahulu di bilik ini
+none,None,Tiada
+already,Already reported? You do not need to report it again.,Sudah dilaporkan? Tidak perlu lapor lagi.
+what_kind,1. What kind?,1. Jenis kerosakan
+what_wrong,2. What is wrong?,2. Apa masalahnya?
+photo_opt,Photo is optional,Gambar tidak wajib
+priority,Priority,Keutamaan
+prio_note,Set for you. The technician can change it.,Ditetapkan secara automatik. Juruteknik boleh ubah.
+send,Send,Hantar
+sent,Fault sent,Kerosakan telah dihantar
+sent_nophoto,"Fault sent, but the photo was not saved","Kerosakan telah dihantar, tetapi gambar tidak disimpan"
+save_fail,"Could not save. Check the Wi-Fi, then try again.","Tidak dapat simpan. Periksa Wi-Fi, kemudian cuba lagi."
+todo,To do,Perlu dibuat
+done_today,Done today,Siap hari ini
+accept_in,Accept in,Terima dalam
+accept_late,Late to accept,Lewat diterima
+fix_by,Fix by,Siapkan sebelum
+fix_today,Fix today,Siapkan hari ini
+late_due,"Late, was due","Lewat, sepatutnya siap"
+planned,Planned,Dirancang
+by,by,oleh
+photo_w,Photo,Gambar
+same_fault,Same fault in this room in the last 30 days,Kerosakan sama di bilik ini dalam 30 hari lalu
+look_cause,Look for the cause this time.,Cari puncanya kali ini.
+fixed_by,Fixed by,Dibaiki oleh
+no_jobs,No jobs here,Tiada kerja di sini
+saved,Saved,Disimpan
+released_ok,Room released,Bilik sedia dijual
+waiting_rooms,"waiting, oldest first","menunggu, yang lama dahulu"
+nothing_inspect,Nothing to inspect,Tiada bilik untuk diperiksa
+what_still,What is still wrong?,Apa yang masih rosak?
+cancel,Cancel,Batal
+all,All,Semua
+back_today,Back today,Siap hari ini
+late_first,Late rooms first,Yang lewat dahulu
+no_blocked,No blocked rooms here,Tiada bilik ditutup di sini
+was_due,Was due,Sepatutnya siap
+rooms_n,rooms,bilik
+new_return,New return date,Tarikh siap baharu
+why_late,Why is it late?,Kenapa lewat?
+save_date,Save new date,Simpan tarikh
+room_back,Room is back,Bilik sudah siap
+which_rooms,Which rooms,Bilik mana
+since,since,sejak
+type,Status,Status
+oos_long,Out of service: small problem,OOS: masalah kecil
+ooo_long,Out of order: cannot be sold,OOO: tidak boleh dijual
+reason,Reason,Sebab
+block_ok,Room blocked,Bilik ditutup
+pick_room,Choose a room,Pilih bilik
+pick_reason,Choose a reason,Pilih sebab
+need_all,"Choose the room, the reason and a return date from today","Pilih bilik, sebab dan tarikh siap mulai hari ini"
+loading,Loading rooms,Memuatkan bilik
+loading2,This takes a few seconds.,Sila tunggu beberapa saat.
+load_fail,Could not load the rooms,Bilik tidak dapat dimuatkan
+load_fail2,"Check the Wi-Fi, then try again.","Periksa Wi-Fi, kemudian cuba lagi."
+try_again,Try again,Cuba lagi
+no_faults_here,No rooms to show here,Tiada bilik untuk dipaparkan
+no_staff,You are not on the staff list. Ask your duty manager.,Nama anda tiada dalam senarai kakitangan. Tanya pengurus bertugas.
+you,You,Anda
+hotel,Hotel,Hotel
+act_as,Act as (test only),Guna sebagai (ujian sahaja)
+close,Close,Tutup
+back,Back,Kembali
+all_hotels,All hotels,Semua hotel
+synthetic,Synthetic data. Fictional hotel group.,Data rekaan. Kumpulan hotel fiksyen.
+Air conditioning renewal,Air conditioning renewal,Penggantian aircond
+Bathroom renewal,Bathroom renewal,Ubah suai bilik air
+Carpet and paint,Carpet and paint,Karpet dan cat
+and_w,and,dan
+more_w,more,lagi
+pick_date,Choose a date,Pilih tarikh

@@ -1,0 +1,60 @@
+relationship b7ee46e8-2a1d-5766-af34-234472cb1bf4
+	fromColumn: 'Room Night'.Hotel
+	toColumn: Hotel.Hotel
+
+relationship 538db14f-a5b4-5373-9093-137cc0310ae7
+	fromColumn: 'Room Night'.StayDate
+	toColumn: Date.Date
+
+relationship 854ba849-787c-5ae4-9f3f-df09823c5048
+	fromColumn: 'Block Night'.Hotel
+	toColumn: Hotel.Hotel
+
+relationship caf1cfc1-aa2a-556b-bc85-1d77c38b58e4
+	fromColumn: 'Block Night'.StayDate
+	toColumn: Date.Date
+
+relationship 0dd8ec3b-9121-5ca5-bcfe-1189516c9d85
+	fromColumn: Fault.Hotel
+	toColumn: Hotel.Hotel
+
+relationship 18243dc5-a0c2-5f75-b793-b0b785777f9c
+	fromColumn: Fault.ReportedDate
+	toColumn: Date.Date
+
+relationship e528df91-18c3-583c-98e8-b9dbd7b4d7c5
+	fromColumn: Fault.Room
+	toColumn: Room.Room
+
+relationship 3ba6582c-cec5-58fc-bcc8-4636f96d1e52
+	fromColumn: Block.Hotel
+	toColumn: Hotel.Hotel
+
+relationship 29b0e854-dc68-5c06-90e3-c401b488b795
+	fromColumn: Block.FromDate
+	toColumn: Date.Date
+
+relationship c38f3af6-238c-52ea-8ff0-e080b69b84a4
+	fromColumn: Block.Room
+	toColumn: Room.Room
+
+relationship c13955f1-c500-5be3-b553-ddc795db2607
+	fromColumn: 'Last Year Match'.Hotel
+	toColumn: Hotel.Hotel
+
+relationship 8f82f2a4-867f-508d-9228-5033cb14141e
+	fromColumn: 'Last Year Match'.StayDate
+	toColumn: Date.Date
+
+relationship 623457f8-1ee2-538d-875d-2ca2d9e94129
+	fromColumn: 'Last Year Match'.Basis
+	toColumn: 'Last Year Basis'.Basis
+
+relationship 7ce2bb72-9f94-5faf-8cbe-c6647b131881
+	fromColumn: 'Coming Night'.Hotel
+	toColumn: Hotel.Hotel
+
+relationship ccddc2e6-03b3-569c-8c72-6ffe1be475a0
+	fromColumn: 'Coming Night'.StayDate
+	toColumn: Date.Date
+

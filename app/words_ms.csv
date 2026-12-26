@@ -1,0 +1,43 @@
+﻿Key,Group,English,Malay,Basis
+report,Buttons and titles,Report a fault,Lapor kerosakan,"Treasury form KEW.PA-10, UKM, JKR Pahang; Gemini agrees"
+fixed,Buttons and titles,Fixed,Siap dibaiki,dibaiki in KEW.PA-10; Gemini agrees
+markfixed,Buttons and titles,Mark as fixed,Tanda siap dibaiki,Gemini agrees
+parts,Buttons and titles,Waiting for parts,Tunggu alat ganti,alat ganti in a Ministry of Health circular; Gemini agrees
+again,Buttons and titles,Same fault again,Kerosakan berulang,JAWI complaint form; Gemini agrees
+accept,Buttons and titles,Accept,Terima,Gemini agrees
+release,Buttons and titles,Release,Sedia dijual,"Changed from Lepaskan, which does not say what is released. Gemini chose it over Bilik sedia"
+sendback,Buttons and titles,Send back,Baiki semula,"Changed from Hantar semula, which can read as resend; Gemini agrees"
+blocked,Buttons and titles,Blocked rooms,Bilik ditutup,Gemini agrees. OOO and OOS stay in English
+block,Buttons and titles,Block a room,Tutup bilik,Gemini agrees
+return,Buttons and titles,Return date,Tarikh siap,Gemini agrees
+late,Buttons and titles,Late,Lewat,Gemini agrees
+inspect,Buttons and titles,To inspect,Perlu diperiksa,"Kept. Gemini offers Perlu semak, which is more casual"
+myjobs,Buttons and titles,My jobs,Kerja saya,Gemini agrees
+photo,Buttons and titles,Add a photo,Tambah gambar,Gemini agrees
+tech,Buttons and titles,Technician,Juruteknik,Finance Ministry and Melaka state manuals
+sup,Buttons and titles,Supervisor,Penyelia,Finance Ministry and Melaka state manuals
+p1,Priority,Urgent,Segera,Gemini agrees
+p2,Priority,Tonight,Malam ini,Gemini agrees
+p3,Priority,Minor,Rendah,"Changed from Kecil, on Gemini's advice: it fits a priority scale"
+g1,Kind of fault,Air conditioning,Aircond,Changed from Penyaman udara: Malaysian service articles and Gemini use aircond
+g2,Kind of fault,Plumbing,Paip dan sanitari,"Changed from Paip, on Gemini's advice: it covers toilets and drains"
+g3,Kind of fault,Electrical,Elektrik,Not asked separately
+g4,Kind of fault,Door and lock,Pintu dan kunci,Not asked separately
+g5,Kind of fault,TV and Wi-Fi,TV dan Wi-Fi,Not asked separately
+g6,Kind of fault,Furniture and fittings,Perabot dan kelengkapan,Gemini agrees
+g6s,Kind of fault,Furniture (short name on the tile),Perabot,Gemini agrees
+i1,Fault,Not cold,Tidak sejuk,Kept. Gemini offers Aircond tak sejuk; the kind is already chosen above it
+i2,Fault,Water dripping,Air menitis,Kept. Used of an aircond in a Malaysian news article
+i3,Fault,Noisy,Bunyi bising,"Kept. Gemini offers Bising, only because it is shorter"
+i4,Fault,Toilet not flushing,Tandas tidak boleh dipam,"Kept. dipam is in a Ministry of Health guide; Gemini offers Tandas tak flush, too casual"
+i5,Fault,Water leak,Air bocor,Gemini agrees
+i6,Fault,Slow drain,Saliran perlahan,"Changed from Saluran tersumbat, which means blocked; Gemini's wording"
+i7,Fault,No hot water,Tiada air panas,Gemini agrees
+i8,Fault,Light not working,Lampu tidak menyala,Kept. menyala is in a Ministry of Health guide; Gemini offers Lampu rosak
+i9,Fault,Socket not working,Soket tidak berfungsi,Gemini agrees
+i10,Fault,Key card not read,Kad kunci gagal dibaca,Shorter than the first draft; Gemini agrees
+i11,Fault,Door does not close,Pintu tidak boleh ditutup,"Kept. Gemini offers Pintu sukar ditutup, which means hard to close"
+i12,Fault,No TV picture,TV tiada gambar,Gemini agrees
+i13,Fault,Weak Wi-Fi,Wi-Fi lemah,Gemini agrees
+i14,Fault,Broken fitting,Kelengkapan rosak,Gemini agrees
+i15,Fault,Curtain rail loose,Rel langsir longgar,Gemini agrees

@@ -1,0 +1,231 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_sharepointonline": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "tsr_sharepointonline"
+    },
+    "api": {
+     "name": "shared_sharepointonline"
+    }
+   },
+   "shared_teams": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "tsr_teams"
+    },
+    "api": {
+     "name": "shared_teams"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "RR Site URL (tsr_RRSiteUrl)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "tsr_RRSiteUrl"
+     }
+    },
+    "RR App link (tsr_RRAppLink)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "tsr_RRAppLink"
+     }
+    }
+   },
+   "triggers": {
+    "When_an_item_is_created_or_modified": {
+     "type": "OpenApiConnection",
+     "recurrence": {
+      "interval": 1,
+      "frequency": "Minute"
+     },
+     "splitOn": "@triggerOutputs()?['body/value']",
+     "inputs": {
+      "host": {
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+       "connectionName": "shared_sharepointonline",
+       "operationId": "GetOnUpdatedItems"
+      },
+      "parameters": {
+       "dataset": "@parameters('RR Site URL (tsr_RRSiteUrl)')",
+       "table": "RR_Blocks"
+      },
+      "authentication": "@parameters('$authentication')"
+     },
+     "conditions": [
+      {
+       "expression": "@not(equals(triggerBody()?['Review'],'Yes'))"
+      }
+     ]
+    }
+   },
+   "actions": {
+    "Person": {
+     "runAfter": {},
+     "type": "OpenApiConnection",
+     "inputs": {
+      "host": {
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+       "connectionName": "shared_sharepointonline",
+       "operationId": "GetItems"
+      },
+      "parameters": {
+       "dataset": "@parameters('RR Site URL (tsr_RRSiteUrl)')",
+       "table": "RR_Staff",
+       "$filter": "Email eq '@{coalesce(triggerBody()?['Editor']?['Email'],'none')}'",
+       "$top": 1
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Not_allowed": {
+     "runAfter": {
+      "Person": [
+       "Succeeded"
+      ]
+     },
+     "type": "If",
+     "expression": {
+      "and": [
+       {
+        "not": {
+         "equals": [
+          "@coalesce(first(outputs('Person')?['body/value'])?['StaffRole'],'not on the staff list')",
+          "Duty Manager"
+         ]
+        }
+       },
+       {
+        "not": {
+         "equals": [
+          "@coalesce(first(outputs('Person')?['body/value'])?['StaffRole'],'not on the staff list')",
+          "Chief Engineer"
+         ]
+        }
+       }
+      ]
+     },
+     "actions": {
+      "Mark_to_review": {
+       "runAfter": {},
+       "type": "OpenApiConnection",
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest"
+        },
+        "parameters": {
+         "dataset": "@parameters('RR Site URL (tsr_RRSiteUrl)')",
+         "parameters/method": "POST",
+         "parameters/uri": "_api/web/lists/getbytitle('RR_Blocks')/items(@{triggerBody()?['ID']})",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata",
+          "Content-Type": "application/json;odata=nometadata",
+          "X-HTTP-Method": "MERGE",
+          "IF-MATCH": "*"
+         },
+         "parameters/body": {
+          "Review": "Yes",
+          "ReviewReason": "Changed by @{coalesce(triggerBody()?['Editor']?['DisplayName'],'an unknown person')} (@{coalesce(first(outputs('Person')?['body/value'])?['StaffRole'],'not on the staff list')}). Only a duty manager or chief engineer may block a room."
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Hotel": {
+       "runAfter": {
+        "Mark_to_review": [
+         "Succeeded"
+        ]
+       },
+       "type": "OpenApiConnection",
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline",
+         "operationId": "GetItems"
+        },
+        "parameters": {
+         "dataset": "@parameters('RR Site URL (tsr_RRSiteUrl)')",
+         "table": "RR_Hotels",
+         "$filter": "Title eq '@{triggerBody()?['Hotel']}'",
+         "$top": 1
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Tell_manager": {
+       "runAfter": {
+        "Hotel": [
+         "Succeeded"
+        ]
+       },
+       "type": "OpenApiConnection",
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+         "connectionName": "shared_teams",
+         "operationId": "PostMessageToConversation"
+        },
+        "parameters": {
+         "poster": "Flow bot",
+         "location": "Chat with Flow bot",
+         "body/recipient": "@first(outputs('Hotel')?['body/value'])?['ManagerMail']",
+         "body/messageBody": "<p><b>To review: block @{triggerBody()?['Title']}, room @{triggerBody()?['Room']}</b><br>Changed by @{coalesce(triggerBody()?['Editor']?['DisplayName'],'an unknown person')} (@{coalesce(first(outputs('Person')?['body/value'])?['StaffRole'],'not on the staff list')}). Only a duty manager or chief engineer may block a room.</p><p><a href=\"@{parameters('RR App link (tsr_RRAppLink)')}\">Open Room Ready</a></p>"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Log_check": {
+       "runAfter": {
+        "Tell_manager": [
+         "Succeeded"
+        ]
+       },
+       "type": "OpenApiConnection",
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline",
+         "operationId": "PostItem"
+        },
+        "parameters": {
+         "dataset": "@parameters('RR Site URL (tsr_RRSiteUrl)')",
+         "table": "RR_StatusLog",
+         "item/Title": "Block check",
+         "item/RefID": "@triggerBody()?['Title']",
+         "item/Hotel": "@triggerBody()?['Hotel']",
+         "item/Room": "@triggerBody()?['Room']",
+         "item/Detail": "Changed by @{coalesce(triggerBody()?['Editor']?['DisplayName'],'an unknown person')} (@{coalesce(first(outputs('Person')?['body/value'])?['StaffRole'],'not on the staff list')}). Only a duty manager or chief engineer may block a room.",
+         "item/LoggedAt": "@utcNow()"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      }
+     },
+     "else": {
+      "actions": {}
+     }
+    }
+   },
+   "outputs": {}
+  }
+ },
+ "schemaVersion": "1.0.0.0"
+}
