@@ -60,7 +60,7 @@ def strip(p, title):
     v = k.xmatrix("strip", p, [co("Hotel", "HotelName", "Hotel")], [co("Coming Night", "Night", "Night")], [me("Expected Occupancy Points", "Expected occupancy, %")], "x", "Expected occupancy in %, by night. Dark blue marks a quiet night", "Table of expected occupancy by hotel and coming night. Quiet nights are dark blue.")
     o = v["visual"]["objects"]; q = f"{M}.Expected Occupancy Points"; wild = {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": q}
     o["values"] = [{"properties": {"bandedRowHeaders": k.b(False), "fontSize": k.num(8), "fontColorPrimary": k.color(INK), "fontColorSecondary": k.color(INK)}}, {"properties": {"backColor": {"solid": {"color": {"expr": mexp("Night Fill")}}}, "fontColor": {"solid": {"color": {"expr": mexp("Night Text")}}}}, "selector": wild}]
-    o["columnHeaders"][0]["properties"].update({"fontSize": k.num(7.5), "wordWrap": k.b(True), "autoSizeColumnWidth": k.b(False), "alignment": k.s("Center")})
+    o["columnHeaders"][0]["properties"].update({"fontSize": k.num(7), "fontFamily": k.s("Arial"), "wordWrap": k.b(True), "autoSizeColumnWidth": k.b(False), "alignment": k.s("Center")})
     o["rowHeaders"][0]["properties"].update({"fontSize": k.num(9), "backColor": k.color("#FFFFFF")})
     o["subTotals"] = [{"properties": {"rowSubtotals": k.b(False), "columnSubtotals": k.b(False)}}]
     o["columnWidth"] = [{"properties": {"value": k.num(30)}, "selector": {"metadata": q}}, {"properties": {"value": k.num(92)}, "selector": {"metadata": "Hotel.HotelName"}}]

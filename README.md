@@ -8,6 +8,8 @@ nights are quiet enough for planned work.
 **Tujuh Serai Hotels is a fictional Malaysian hotel group and all data is synthetic.** There are no guest names, and staff are
 numbered roles such as "KL Technician 3".
 
+**[Open the live report](https://app.powerbi.com/view?r=eyJrIjoiZTg5ZjUzNGMtNTQ4Yy00MmNlLTkwYzAtMWM3YWYzODBjY2IyIiwidCI6IjQ5MDk0YTAyLTRjNzktNGEyYy1iZDdmLThlZTBmMjgzN2Y0MSJ9)**, no sign-in needed. It shows the sample data as at 26 December 2026.
+
 **Rebuild guide:** https://biventure2025.github.io/room-ready/docs/guide.html
 
 ![Four screens of the phone app](docs/img/app_screens.jpg)

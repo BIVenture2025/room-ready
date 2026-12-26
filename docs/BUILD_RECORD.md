@@ -22,7 +22,7 @@ Built and checked on 26 December 2026. Each line names the check that proves it.
 | 13 | Agent kept as files | Built, last text not published | 5 of 5 test questions right. Answers in English only |
 | 14 | Browser test with a planted fault | Built | Passes on the app and fails when the lists are emptied, as it should |
 | 15 | Package and install rehearsal | Built, in part | See below |
-| 16 | Publish | Built | This repository and guide |
+| 16 | Publish | Built | This repository, the guide and a public report link, opened signed out |
 
 ## Checks
 
@@ -44,7 +44,7 @@ Not done there: signing in the three connections, opening the app, and creating 
 - Not used on a real phone, and the camera was not tried.
 - The app hides the block button from people who may not use it. It does not stop someone editing the list; a flow marks it afterwards.
 - "Attach file" in the photo box stays in English in the Malay view. The control has no setting for it.
-- The report is refreshed by hand. No daily refresh is set, and nobody but the builder has opened it.
+- The report is refreshed by hand. No daily refresh is set, so the public link shows the data as at 26 December 2026.
 - Hotel nights and bookings come from files that stand in for a hotel system. There is no live link to one.
 - Repair targets are the fictional company's own. There is no industry standard for the cost of a blocked room, so the report shows three figures.
 - The model's AI access setting is left at its default, On, because the data is synthetic.
