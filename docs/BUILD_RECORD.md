@@ -10,9 +10,9 @@ Built and checked on 26 December 2026. Each line names the check that proves it.
 | 1 | Design package: screens, pages, model, tests | Built | Approved before the build |
 | 2 | Data generator and independent recount | Built | Same seed gives the same files; 89 facts recounted from the raw files |
 | 3 | SharePoint site, lists and library from one schema file | Built | 59,353 list values read back, 0 different from the source files |
-| 4 | Phone app, 7 screens, also laid out for a desk | Built | Compiles with 0 errors and 0 accessibility findings; every screen walked at phone width in a browser |
+| 4 | Phone app, 7 screens, also laid out for a desk | Built | Compiles with 0 errors and 0 accessibility findings; every screen walked at phone width in a browser. On an Android phone on 26 December 2026: one fault reported, accepted, fixed and released |
 | 5 | English and Malay from one word list | Built | Checked against published Malaysian sources. Not read by a hotel worker |
-| 6 | Photo on a fault | Built | A 2 MB file sent from the published app and read back equal, in a desktop browser |
+| 6 | Photo on a fault | Built | A 2 MB file sent from the published app and read back equal, in a desktop browser. On an Android phone, a photo taken with the camera in the app was saved on the fault and shown on the job |
 | 7 | Flow: urgent alert, then the duty manager | Built | Tested on test data |
 | 8 | Flow: daily list of late rooms | Built | Run once on demand. Its scheduled runs were not watched |
 | 9 | Flow: mark a block set by someone without the role | Built | One allowed change stayed clean, one other was marked |
@@ -41,7 +41,7 @@ Not done there: signing in the three connections, opening the app, and creating 
 
 ## Known limits
 
-- Not used on a real phone, and the camera was not tried.
+- Used on one Android phone, in English, for one fault. Not tried on an iPhone. The Blocked rooms screen was not used on the phone.
 - The app hides the block button from people who may not use it. It does not stop someone editing the list; a flow marks it afterwards.
 - "Attach file" in the photo box stays in English in the Malay view. The control has no setting for it.
 - The report is refreshed by hand. No daily refresh is set, so the public link shows the data as at 26 December 2026.

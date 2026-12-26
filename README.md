@@ -41,6 +41,7 @@ No premium licence is needed: the app, the flows and the report use SharePoint l
 - 89 of 89 figures in the published model equal an independent recount from the raw files.
 - 31,050 values read back from the SharePoint lists equal the source files.
 - One fault went from report to repair, inspection and release in the published app, and showed in the report after a refresh.
+- The same steps were done on a real Android phone, with a photo taken in the app.
 - The installable package was imported into a second environment, with nothing else copied.
 
 ## What is in the repository
@@ -63,7 +64,8 @@ the source and `solution/export_solution.py`, which makes the package in your ow
 
 ## Known limits
 
-The app has **not been used on a real phone or with its camera**. Nobody who works in a Malaysian hotel has read the Malay
+The app has been used on **one Android phone**, for one fault from report to release with a photo from its camera. It has not been
+tried on an iPhone. Nobody who works in a Malaysian hotel has read the Malay
 wording. The app hides the block button from people who may not use it, but does not stop someone editing the SharePoint list;
 a flow marks such a change afterwards. The full list is in [docs/BUILD_RECORD.md](docs/BUILD_RECORD.md).
 

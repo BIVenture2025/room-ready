@@ -200,7 +200,7 @@ python flows/flows.py            # creates them and turns them on</pre></div>
 <li>Copy the app's web link into <code>VARS</code> in <code>flows/flows.py</code>, or into the variable RR App link.</li></ol>
 <div class="code"><pre>python app/gen_app.py app/src</pre></div>
 <p>To play another role, add <code>&amp;as=KL Technician 1</code> to the app's web link. This works only for people marked Tester in RR_Staff.</p>
-<figure><img src="img/app_inspect_block.jpg" alt="Inspect and release, the list of blocked rooms, and one late block" loading="lazy"><figcaption>Inspect and release, the list of blocked rooms, and one late block</figcaption></figure><details class="trap"><summary>Out of order is not out of service</summary><div class="body"><p>The two sound alike and mean different things: an out-of-order room cannot be sold, an out-of-service room can. The app shows the codes OOO and OOS in both languages, because no Malay name for either was found in use.</p></div></details><div class="warn"><b>Not used on a real phone yet.</b> The screens were tested in a browser at phone width, and the photo was sent from a desktop browser.</div>
+<figure><img src="img/app_inspect_block.jpg" alt="Inspect and release, the list of blocked rooms, and one late block" loading="lazy"><figcaption>Inspect and release, the list of blocked rooms, and one late block</figcaption></figure><details class="trap"><summary>Out of order is not out of service</summary><div class="body"><p>The two sound alike and mean different things: an out-of-order room cannot be sold, an out-of-service room can. The app shows the codes OOO and OOS in both languages, because no Malay name for either was found in use.</p></div></details><div class="warn"><b>Tested on one Android phone.</b> One fault went from report to release there, with a photo taken in the app. Every screen was also tested in a browser at phone width. An iPhone has not been tried.</div>
 </div></section>
 <section id="s6"><div class="step">
  <div class="shead"><div class="sno">6</div><h3>Publish the model and the report</h3>
@@ -240,7 +240,7 @@ python solution/export_solution.py  # writes packages/, unmanaged and managed</p
 <p>In Copilot Studio, create an empty agent called <code>Room Ready Helper</code> inside the solution, so that its schema name is <code>tsr_RoomReadyHelper</code>. Then push the files:</p>
 <div class="code"><pre>python agent/push_agent.py first</pre></div><div class="note">The Copilot Studio test chat does not use credits. The agent answered 5 of 5 test questions correctly. It answers in English, even to a question in Malay.</div>
 </div></section><h2 id="limits">Known limits</h2>
-<ul><li>The app has not been used on a real phone or with its camera.</li>
+<ul><li>The app has been used on one Android phone. It has not been tried on an iPhone.</li>
 <li>The app hides the block button from people who may not use it. It does not stop someone editing the SharePoint list; a flow marks that afterwards.</li>
 <li>Nobody who works in a Malaysian hotel has read the Malay wording.</li>
 <li>The package was imported into a second environment. The connections were not signed in there and the app was not opened there.</li>
